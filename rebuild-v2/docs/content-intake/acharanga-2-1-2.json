@@ -1,0 +1,54 @@
+{
+  "edition": "acharanga:2:jacobi1884",
+  "chapter": 1,
+  "section": 2,
+  "title": "पर्वों और सामूहिक भोज में भिक्षा",
+  "meaningSource": "https://sacred-texts.com/book/jaina-sutras-part-i/book-ii-lecture-1-lesson-2",
+  "source": {
+    "label": "Hermann Jacobi, Āyāraṃga Sutta, 1882",
+    "note": "Compared with the printed Prakrit. Printed abbreviations and cross-references are retained. The Prakrit alignment and draft Hindi based on Jacobi’s 1884 English, pp. 92–94, await qualified review.",
+    "preserveAbbreviations": true,
+    "pages": [
+      {"number": 51, "file": "jacobi1882-page51.jpg", "url": "https://jainqq.org/explore/011127/65", "sha256": "9c404cb2033a58fc1996a7d003696abc5b3adf0a76b4333abcb82d2b46333a55"},
+      {"number": 52, "file": "jacobi1882-page52.jpg", "url": "https://jainqq.org/explore/011127/66", "sha256": "a23c80a247e3d4afda7d463debdb5bc165d9e581b525497f54fe78ce4cb70a58"},
+      {"number": 53, "file": "jacobi1882-page53.jpg", "url": "https://jainqq.org/explore/011127/67", "sha256": "c7853a7f49ab69c46dce01c8e5fdb6b501af4e6ec65dea683f0d2c4a3c8ff222"}
+    ]
+  },
+  "units": [
+    {
+      "n": 1, "pages": [51], "locator": "II.1.2 §1",
+      "roman": "se bhikkhū vā 2 … (1 §1) … asaṇaṃ vā 4 aṭṭhamiposahiesu vā addhamāsiesu vā māsiesu vā domāsiesu vā temāsiesu vā cāummāsiesu vā paṃcamāsiesu vā chammāsiesu vā uūsu vā uusaṃdhīsu vā uupariyaṭṭesu vā bahave samaṇamāhaṇe atihikivaṇavaṇīmage egāo ukkhāo pariesejjamāṇe pehāe dohiṃ ukkhāhiṃ pariesejjamāṇe pehāe tihiṃ ukkhāhiṃ p. p. cauhiṃ u. p. p. kālovaṭīo vā kuṃbhimuhāo vā sannihisannicayāo vā pariesejjamāṇe pehāe, tahappagāraṃ asaṇaṃ vā apurisaṃtarakaḍaṃ jāva aṇāsevītaṃ aphāsuyāṃ aṇesaṇijjaṃ jāva no paḍigāhejjā. aha puṇa evaṃ jāṇejjā: purisaṃtarakaḍaṃ jāva āsevītaṃ phāsuyaṃ jāva paḍigāhejjā.",
+      "meaning": "अष्टमी या पोषध के दिन, पक्ष अथवा मास के आरंभ में, दो से छह मास की अवधि के आरंभ में, या ऋतु और ऋतुसंधि के अवसर पर अनेक श्रमणों, ब्राह्मणों, अतिथियों, दीन लोगों और याचकों को भोजन दिया जा सकता है। यदि वह भिक्षा एक, दो, तीन या चार पात्रों, घड़ों, टोकरियों अथवा भोजन के ढेर से बाँटी जा रही हो, तो साधु या साध्वी पहले पाठ के तेरहवें सूत्र में बताई गई शर्तें देखें। दाता ने स्वयं तैयार किया हो और भोजन उन शर्तों के अनुसार अयोग्य हो, तो उसे ग्रहण न करें। किसी दूसरे ने तैयार किया हो और बाकी शर्तें भी पूरी हों, तो ग्रहण कर सकते हैं।"
+    },
+    {
+      "n": 2, "pages": [51], "locator": "II.1.2 §2",
+      "roman": "se bhikkhū vā 2 jāva paviṭṭhe samāṇe, se jjāiṃ puṇa kulāiṃ jāṇejjā, taṃ jahā: uggakulāṇi vā bhogakulāṇi vā rāinnakulāṇi vā khattiyakulāṇi vā ikkhāgakulāṇi vā harivaṃsakulāṇi vā esiyakulāṇi vā vesiyakulāṇi vā gaṃḍāgakulāṇi vā koṭṭāgakulāṇi vā gāmarakkhakulāṇi vā pokkasāliyakulāṇi vā, annataresu vā tahappagāresu kulesu adugucchiesu vā agarahiesu vā asaṇaṃ vā 4 phāsuyaṃ jāva paḍigāhejjā.",
+      "meaning": "भिक्षा के लिए प्रवेश करने वाले साधु या साध्वी ऐसे परिवारों से उपयुक्त भोजन या पेय ले सकते हैं जिन पर कोई दोष या आपत्ति न हो। पाठ में कुलीन और प्रतिष्ठित घरानों, राजकुलों, क्षत्रियों, इक्ष्वाकु और हरिवंश के कुलों, गोपालकों, वैश्यों, नाइयों, बढ़इयों, ग्रामरक्षकों और बुनकरों जैसे परिवारों का उल्लेख है। भिक्षा स्वयं भी ग्रहण करने योग्य होनी चाहिए।"
+    },
+    {
+      "n": 3, "pages": [51, 52], "locator": "II.1.2 §3",
+      "roman": "se bhikkhū vā 2 jāva paviṭṭhe samāṇe, se jjaṃ puṇa jāṇejjā: asaṇaṃ vā 4 samavāesu vā piṃḍaniyaresu vā iṃdamahesu vā khaṃdamahesu vā evaṃ ruddamahesu vā muguṃdamahesu vā bhūtamahesu vā jakkhamahesu vā nāgamahesu vā thūbhamahesu vā ceiyamahesu vā rukkhamahesu vā girimahesu vā darimahesu vā agaḍamahesu vā taḍāgamahesu vā dahamahesu vā nadimahesu vā saramahesu vā sāgaramahesu vā āgaramahesu vā annataresu vā tahappagāresu vā virūvarūvesu mahāmahesu vaṭṭamāṇesu bahave samaṇamāhaṇe … (§1) … jāva no paḍigāhejjā.",
+      "meaning": "सभा या पितृ-अर्पण में, इन्द्र, स्कन्द, रुद्र, मुकुन्द, भूत, यक्ष या नाग के उत्सव में, अथवा स्तूप, चैत्य, वृक्ष, पर्वत, गुफा, कुएँ, तालाब, पोखर, नदी, झील, समुद्र या खदान से जुड़े उत्सव में अनेक श्रमणों, ब्राह्मणों, अतिथियों, दीन लोगों और याचकों को भोजन दिया जा रहा हो, तो साधु या साध्वी पहले सूत्र में बताए गए नियम के अनुसार अयोग्य भोजन ग्रहण न करें।"
+    },
+    {
+      "n": 4, "pages": [52], "locator": "II.1.2 §4",
+      "roman": "aha puṇa evaṃ jāṇejjā: dinnaṃ jaṃ tesiṃ dāyavvaṃ, aha tattha bhuṃjamāṇe pehāe, gāhāvatibhāriyaṃ vā gāhāvatibhagiṇiṃ vā gāhāvatiputtaṃ vā dhūyaṃ vā suṇhaṃ vā dhāiṃ vā dāsaṃ vā dāsiṃ vā kammakaraṃ vā kammakariṃ vā, se puvvāṃ eva āloejjā: āuso tti vā bhagiṇī ti vā, dāhisi me etto annayaraṃ bhoyaṇajāyaṃ; se s’evaṃ vadaṃtassa paro asaṇaṃ vā 4 āhaṭṭu dalaejjā, tahappagāraṃ asaṇaṃ vā 4 sayaṃ vā ṇaṃ jāejjā, paro vā se dejjā, phāsuyaṃ jāva paḍigāhejjā.",
+      "meaning": "जब सबको उनका भाग मिल चुका हो और वे भोजन कर रहे हों, तब साधु या साध्वी पहले गृहस्थ की पत्नी, बहन, पुत्र, पुत्री, बहू, धाय, दास, दासी या किसी सेवक-सेविका से आदरपूर्वक पूछ सकते हैं कि क्या उन्हें उसमें से कुछ भोजन मिलेगा। यदि सामने वाला उपयुक्त भोजन या पेय लाकर दे, तो उसे ग्रहण कर सकते हैं, चाहे साधु ने माँगा हो या वह अपनी ओर से दिया गया हो।"
+    },
+    {
+      "n": 5, "pages": [52], "locator": "II.1.2 §5",
+      "roman": "se bhikkhū vā 2 paraṃ addhajoyaṇamerāe saṃkhaḍiṃ naccā saṃkhaḍipaḍiyāe no abhisaṃdhārejjā gamaṇāe.",
+      "meaning": "यदि साधु या साध्वी को पता चले कि आधे योजन से अधिक दूर किसी उत्सव का भोज हो रहा है, तो वे उस भोज के लिए वहाँ जाने का निश्चय न करें।"
+    },
+    {
+      "n": 6, "pages": [52], "locator": "II.1.2 §6",
+      "roman": "se bhikkhū vā 2 pāīṇaṃ saṃkhaḍiṃ naccā paḍīṇaṃ gacche aṇādhāyamīṇe, paḍīṇaṃ saṃkhaḍiṃ naccā pāīṇaṃ gacche aṇādhāyamīṇe, dāhiṇaṃ saṃkhaḍiṃ naccā udīṇaṃ gacche aṇādhāyamīṇe, udīṇaṃ saṃkhaḍiṃ naccā dāhiṇaṃ gacche aṇādhāyamīṇe; jatth’ eva saṃkhaḍī siyā, taṃ jahā: gāmaṃsi vā nagaraṃsi vā kheḍaṃsi vā kabbaḍaṃsi vā maṃḍavaṃsi vā paṭṭaṇaṃsi vā doṇamuhaṃsi vā āgaraṃsi vā āsamaṃsi vā saṃnivesaṃsi vā nigamaṃsi vā rāyahāṇiṃsi vā, saṃkhaḍiṃ saṃkhaḍipaḍiyāe no abhisaṃdhārejjā gamaṇāe. kevalī būyā: āyāṇaṃ etaṃ; saṃkhaḍiṃ saṃkhaḍipaḍiyāe abhisaṃdhāremāṇe āhākammiyaṃ vā uddesiyaṃ vā mīsajjāyaṃ vā kīyagaḍaṃ vā pāmiccaṃ vā acchejjaṃ vā aṇisaṭṭhaṃ vā abhihaḍaṃ vā āhaṭṭu dijjamāṇaṃ bhuṃjejjā.",
+      "meaning": "उत्सव-भोज पूर्व में हो तो साधु पश्चिम जा सकता है, पश्चिम में हो तो पूर्व, दक्षिण में हो तो उत्तर और उत्तर में हो तो दक्षिण। वह भोज के प्रति अनासक्त रहे। भोज गाँव, नगर या किसी अन्य बस्ती में हो, उसके लिए वहाँ जाने का इरादा न करे। केवली उसका कारण बताते हैं। वहाँ साधु के लिए तैयार, जीवों से मिला, खरीदा, उधार लिया, छीना या बिना अनुमति लिया गया भोजन मिल सकता है, और उसे खाने में दोष होगा।"
+    },
+    {
+      "n": 7, "pages": [52, 53], "locator": "II.1.2 §7",
+      "roman": "asaṃjate bhikkhupaḍiyāe khuḍḍiyaduvāriyāo mahalliyāo kujjā, mahalliyaduvāriyāo khuḍḍiyāo kujjā, samāo sejjāo visamāo kujjā, visamāo sejjāo samāo kujjā, pavātāo sejjāo nivātāo kujjā, nivātāo sejjāo pavātāo kujjā, aṃto vā bahiṃ vā uvassayassa hariyāṇi chiṃdiya 2 dāliya 2 saṃthāragaṃ saṃtharejjā. esa vi luṃgayāmo sejjāe akkhāto. tamhā se saṃjate niyaṃthe annayare vā tahappagāre puresaṃkhaḍiṃ vā pacchāsaṃkhaḍiṃ vā saṃkhaḍiṃ saṃkhaḍipaḍiyāe no abhisaṃdhārejjā gamaṇāe. eyaṃ khalu tassa bhikkhussa vā bhikkhuṇīe vā sāmaggiyaṃ, jaṃ savvatthehiṃ samite sahite sayā jaejjā si tti bemi.",
+      "meaning": "कोई गृहस्थ साधु के लिए छोटे द्वार को बड़ा या बड़े द्वार को छोटा कर सकता है। वह शय्या का ढलान बदल सकता है या उसे हवा लगने वाली जगह से हटाकर रख सकता है, अथवा इसका उलटा कर सकता है। साधु के पास बिछौना न होने की सोचकर वह उपाश्रय के भीतर या बाहर घास काटकर बिछा सकता है। इसलिए संयमी निर्ग्रन्थ उत्सव-भोज के लिए वहाँ न जाए, चाहे भोज उत्सव से पहले हो या बाद में। साधु और साध्वी सब परिस्थितियों में सावधानी और संयम रखें। ऐसा मैं कहता हूँ।"
+    }
+  ]
+}

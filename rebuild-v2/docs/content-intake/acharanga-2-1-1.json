@@ -1,0 +1,116 @@
+{
+  "edition": "acharanga:2:jacobi1884",
+  "chapter": 1,
+  "section": 1,
+  "source": {
+    "label": "Hermann Jacobi, Āyāraṃga Sutta, 1882",
+    "note": "Transliterated from the printed Prakrit. Printed abbreviations, including जाव, numerals and section references, are retained. Transcription and alignment await qualified review.",
+    "preserveAbbreviations": true,
+    "pages": [
+      {
+        "number": 49,
+        "file": "jacobi1882-page49.jpg",
+        "url": "https://jainqq.org/explore/011127/63",
+        "sha256": "6df44a2407a9d6b281328afd38d47dc72c983313af742266d70533d13c93b8eb"
+      },
+      {
+        "number": 50,
+        "file": "jacobi1882-page50.jpg",
+        "url": "https://jainqq.org/explore/011127/64",
+        "sha256": "b82dd056642e25d032390b1e05eb7b0cf3eac9d6fcae82b905b4e7235e3c2788"
+      },
+      {
+        "number": 51,
+        "file": "jacobi1882-page51.jpg",
+        "url": "https://jainqq.org/explore/011127/65",
+        "sha256": "9c404cb2033a58fc1996a7d003696abc5b3adf0a76b4333abcb82d2b46333a55"
+      }
+    ]
+  },
+  "units": [
+    {
+      "n": 1,
+      "pages": [49],
+      "locator": "II.1.1 §1",
+      "roman": "se bhikkhū vā bhikkhuṇī vā gāhāvaikulaṃ piṃḍavāyapaḍiyāe aṇupaviṭṭhe samāṇe, se jjaṃ puṇa jāṇejjā: asaṇaṃ vā pāṇaṃ vā khāimaṃ vā sāimaṃ vā pāṇehiṃ vā paṇaehiṃ vā bīehiṃ vā hariehiṃ vā saṃsattaṃ ummissaṃ sītodaeṇa vā osittaṃ rayasā vā parighāsiyaṃ, tahappagāraṃ asaṇaṃ vā parahatthaṃsi vā parapāyaṃsi vā aphāsuyaṃ aṇesaṇijjaṃ ti mannamāṇe lābhe vi saṃte no paḍigāhejjā."
+    },
+    {
+      "n": 2,
+      "pages": [49],
+      "locator": "II.1.1 §2",
+      "roman": "se āhacca paḍigāhe siyā, se ttaṃ āyāe egaṃtaṃ avakkamejjā, egaṃtaṃ avakkamittā ahe ārāmaṃsi vā ahe uvassayaṃsi vā appaṃḍe appapāṇe appabīe appaharie appose appudae apputtiṃgadagamaṭṭiyāmakkaḍāsaṃtāṇae vigiṃciya 2 ummissaṃ visohiya tato saṃjatāṃ eva bhuṃjejjā vā piejjā vā; jaṃ ca no saṃcāejjā bhottae vā pāyae vā, se ttaṃ āyāe egaṃtaṃ avakkamejjā ahe jhāmathaṃḍilaṃsi vā aṭṭhirāsiṃsi vā kiṭṭharāsiṃsi vā tusarāsiṃsi vā gomayarāsiṃsi vā annayaraṃsi vā tahappagāraṃsi thaṃḍilaṃsi paḍilehiya 2 pamajjiya 2 tato saṃjayāṃ eva pariṭṭhavejjā."
+    },
+    {
+      "n": 3,
+      "pages": [49],
+      "locator": "II.1.1 §3",
+      "roman": "se bhikkhū vā bhikkhuṇī vā jāva paviṭṭhe samāṇe, se jjāo puṇa osahīo jāṇejjā: kasiṇāo sāsiyāo avidalakaḍāo atiricchachinnāo avocchinnāo taruṇiyaṃ vā chivāḍiṃ aṇabhikkaṃtabhajjiyaṃ pehāe aphāsuyaṃ aṇesaṇijjaṃ ti mannamāṇe lābhe saṃte no paḍigāhejjā."
+    },
+    {
+      "n": 4,
+      "pages": [49],
+      "locator": "II.1.1 §4",
+      "roman": "se bhikkhū vā jāva samāṇe, se jjaṃ puṇa jāṇejjā: akasiṇāo viyalakaḍāo tiricchachinnāo vocchinnāo, taruṇiyaṃ vā chivāḍiṃ abhikkaṃtabhajjiyaṃ pehāe phāsuyaṃ esaṇijjaṃ ti mannamāṇe lābhe saṃte paḍigāhejjā."
+    },
+    {
+      "n": 5,
+      "pages": [50],
+      "locator": "II.1.1 §5",
+      "roman": "se bhikkhū vā jāva jāṇejjā: pihuyaṃ vā bahurayaṃ vā bhujjiyaṃ vā maṃthuṃ vā cāulaṃ vā cāulapalaṃbaṃ vā saiṃ bhajjiyaṃ aphāsuyaṃ jāva no paḍigāhejjā."
+    },
+    {
+      "n": 6,
+      "pages": [50],
+      "locator": "II.1.1 §6",
+      "roman": "se bhikkhū vā … (§5) … cāulapalaṃbaṃ vā asaiṃ bhajjiyaṃ, dukkhuṭṭo vā tikkhuṭṭo vā bhajjiyaṃ phāsuyaṃ jāva lābhe saṃte paḍigāhejjā."
+    },
+    {
+      "n": 7,
+      "pages": [50],
+      "locator": "II.1.1 §7",
+      "roman": "se bhikkhū vā 2 gāhāvaikulaṃ piṃḍavāyapaḍiyāe pavisittukāme no annautthieṇa vā gāratthieṇa vā parihārio aparihārieṇa saddhiṃ gāhāvaikulaṃ piṃḍavāyapaḍiyāe pavisejjā vā nikkhamejjā vā."
+    },
+    {
+      "n": 8,
+      "pages": [50],
+      "locator": "II.1.1 §8",
+      "roman": "se bhikkhū vā 2 bahiyā viyārabhūmiṃ vā vihārabhūmiṃ vā nikkhamamāṇe vā pavisāmāṇe vā no annautthieṇa vā … (§7) … saddhiṃ bahiyā viyārabhūmiṃ vā vihārabhūmiṃ vā nikkhamejjā vā pavisejjā vā."
+    },
+    {
+      "n": 9,
+      "pages": [50],
+      "locator": "II.1.1 §9",
+      "roman": "se bhikkhū vā 2 gāmāṇugāmaṃ dūijjamāṇe no annautthieṇa vā … (§7) … saddhiṃ gāmāṇugāmaṃ dūijjejjā."
+    },
+    {
+      "n": 10,
+      "pages": [50],
+      "locator": "II.1.1 §10",
+      "roman": "se bhikkhū vā 2 jāva paviṭṭhe samāṇe no annautthiyassa vā gāratthiyassa vā pahārio apahāriyassa vā asaṇaṃ vā 4 dejjā vā aṇupadejjā vā."
+    },
+    {
+      "n": 11,
+      "pages": [50],
+      "locator": "II.1.1 §11",
+      "roman": "se bhikkhū vā 2 jāva paviṭṭhe samāṇe, se jjaṃ jāṇejjā: asaṇaṃ vā 4 assiṃ paḍiyāe egaṃ sāhammiyaṃ samuddissa pāṇāiṃ bhūtāiṃ jīvāiṃ sattāiṃ samārabbha samuddissa kītaṃ pāmīccaṃ acchejjaṃ aṇisaṭṭhaṃ abhihaḍaṃ āhaṭṭu ceteti, taṃ tahappagāraṃ asaṇaṃ vā 4 purisaṃtarakaḍaṃ vā apurisaṃtarakaḍaṃ vā bahiyā nīhaḍaṃ vā aṇīhaḍaṃ vā attatthiyaṃ vā aṇattatthiyaṃ vā paribhuttaṃ vā aparibhuttaṃ vā āsevitaṃ vā aṇāsevitaṃ vā aphāsuyaṃ jāva no paḍigāhejjā. evaṃ bahave sāhammiyā, egā sāhammiṇī, bahave sahammiṇīo samuddissa cattāri ālāvagā bhaṇiyavvā."
+    },
+    {
+      "n": 12,
+      "pages": [50],
+      "locator": "II.1.1 §12",
+      "roman": "se bhikkhū vā 2 jāva paviṭṭhe samāṇe, se jjaṃ puṇa jāṇejjā: asaṇaṃ vā 4 bahave samaṇamāhaṇe atihikivaṇavaṇīmae pagaṇiya 2 samuddissa pāṇāiṃ jāva samārabbha āseviyaṃ vā aṇāseviyaṃ vā aphāsuyaṃ aṇesaṇijjaṃ ti mannamāṇe lābhe saṃte no paḍigāhejjā."
+    },
+    {
+      "n": 13,
+      "pages": [50, 51],
+      "locator": "II.1.1 §13 across both pages",
+      "roman": "se bhikkhū vā 2 … (§12) … vaṇīmae samuddissa pāṇāiṃ jāva āhaṭṭu cetitaṃ, tahappagāraṃ asaṇaṃ vā 4 apurisaṃtarakaḍaṃ bahiyā aṇīhaḍaṃ aṇattatthiyaṃ aparibhuttaṃ aṇāseviyaṃ aphāsuyaṃ aṇesaṇijjaṃ jāva no paḍigāhejjā. aha puṇa evaṃ jāṇejjā: purisaṃtarakaḍaṃ bahiyā nīhaḍaṃ attatthiyaṃ paribhuttaṃ āsevitaṃ phāsuyaṃ esaṇijjaṃ jāva paḍigāhejjā."
+    },
+    {
+      "n": 14,
+      "pages": [51, 50],
+      "locator": "II.1.1 §14, with the editor’s reference to §7",
+      "roman": "se bhikkhū vā 2 … (§7) … kāme, se jjāiṃ puṇa kulāiṃ jāṇejjā: imesu khalu kulesu nitie piṃḍe dijjati, nitie aggapiṃḍe dijjati, nitie bhāe dijjati, nitie avaḍḍhabhāe dijjati, tahappagārāiṃ nitiyāiṃ nitiomāṇāiṃ no bhattāe vā pāṇāe vā pavisejjā vā nikkhamejjā vā. eyaṃ khalu tassa bhikkhussa vā bhikkhuṇīe vā sāmaggiyaṃ, jaṃ savvaṭṭhehiṃ samite sahite sayā jaejjā si tti bemi."
+    }
+  ]
+}

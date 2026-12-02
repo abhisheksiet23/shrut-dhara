@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "Shrut Dhara",
+  "short_name": "Shrut Dhara",
+  "description": "Read Hindi meanings of Jain scripture, sutra by sutra.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8f5ed",
+  "theme_color": "#253e39",
+  "icons": [
+    { "src": "/icons/dhara-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/dhara-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

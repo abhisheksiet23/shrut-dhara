@@ -1,0 +1,31 @@
+{
+  "name": "shrut-dhara-independent-trial",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "ng build",
+    "dev": "ng serve --host localhost --port 4293",
+    "serve": "node tools/serve.mjs production 4291",
+    "prototype": "node tools/serve.mjs prototype 4290",
+    "transport": "node tools/serve.mjs transport 4292",
+    "check:prototype": "node --test --test-timeout=30000 tools/prototype.test.mjs",
+    "check": "node --test --test-timeout=45000 tools/production.test.mjs",
+    "check:transport": "node --test --test-timeout=45000 tools/transport.test.mjs"
+  },
+  "dependencies": {
+    "@angular/common": "21.2.19",
+    "@angular/core": "21.2.19",
+    "@angular/platform-browser": "21.2.19",
+    "@angular/service-worker": "21.2.19",
+    "rxjs": "7.8.2",
+    "tslib": "2.8.1"
+  },
+  "devDependencies": {
+    "@angular/build": "21.2.19",
+    "@angular/cli": "21.2.19",
+    "@angular/compiler": "21.2.19",
+    "@angular/compiler-cli": "21.2.19",
+    "playwright-core": "1.65.1",
+    "typescript": "5.9.3"
+  }
+}
