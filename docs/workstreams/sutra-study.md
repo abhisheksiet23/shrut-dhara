@@ -1,4 +1,13 @@
-# Workstream: sutra-by-sutra study (Ācārāṅga, first Śrutaskandha)
+# Workstream: sutra-by-sutra study (Ācārāṅga)
+
+## Current checkpoint · 2 December 2026
+
+- [Production](https://shrutdhara.vercel.app/) runs the Angular rebuild in [rebuild-v2](../../rebuild-v2/README.md) at source commit `75980f8`. The existing app remains the historical comparison. [Deployment and verification](../implementation-checks.md)
+- Book I has 283 draft Hindi meanings and 21 draft Prakrit transcriptions in its first three lessons. Book II has 21 draft Hindi meanings and Prakrit transcriptions across its first two lessons, with individual scan links. The reader identifies the draft status. Qualified review and matching audio remain pending.
+- CPU OCR has extracted all 139 printed pages. The retained local OCR output is in the sibling rebuild workspace at `docs/content-intake/evidence/raw-ocr/iast`. The committed workflow can regenerate it, and the committed source packets retain the scan references and checked page mappings used by the importer. [OCR method and coverage](../../rebuild-v2/docs/content-intake/acharanga-batch-ocr.md)
+- Resume at Book II, Lesson 1.3. Confirm the next numbered boundaries against Jacobi’s scans and English edition before adding draft Hindi and Prakrit. The other Book II lessons and the remaining Book I original Prakrit still need intake.
+
+## Historical checkpoint · 22 November 2026
 
 As of 22 Nov 2026, late night (whole Book 1 text reading added). Update when the candidate, decisions or blockers change.
 
