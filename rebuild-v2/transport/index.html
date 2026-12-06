@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shrut Dhara · Retired audio transport lab</title>
+    <link rel="stylesheet" href="/study.css">
+    <script type="module" src="/lab.mjs"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="top-inner">
+        <span class="brand"><span class="brand-mark" aria-hidden="true"></span>Shrut Dhara</span>
+      </div>
+    </header>
+    <main class="layout">
+      <div class="page">
+        <h1>Retired audio transport lab</h1>
+        <p>Developer-only. These draft recordings belong to the superseded Hindi meaning revision. They are isolated from the study app.</p>
+        <p id="scenario"></p>
+        <section class="sheet panel">
+          <h2 id="reference">Loading retired fixtures…</h2>
+          <p id="media-status" role="status"></p>
+          <div id="player"></div>
+          <div class="actions">
+            <button id="previous" type="button">Previous sutra</button>
+            <button id="play" class="primary" type="button">Play sample</button>
+            <button id="replay" type="button">Replay sample</button>
+            <button id="next" type="button">Next sutra</button>
+          </div>
+          <p id="storage-status" role="status"></p>
+          <div class="actions">
+            <button id="save" type="button">Save sample offline</button>
+            <button id="remove" type="button">Remove saved sample</button>
+          </div>
+          <p id="error" role="alert"></p>
+          <details><summary>Recording provenance</summary><pre id="credits"></pre></details>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

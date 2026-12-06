@@ -1,0 +1,374 @@
+<a class="button skip" href="#main" (click)="skip($event)">Skip to content</a>
+<header class="topbar">
+  <div class="top-inner">
+    <a class="brand" href="#read">
+      <span class="brand-mark" aria-hidden="true"></span>
+      Shrut Dhara
+    </a>
+    <nav class="nav" aria-label="Study">
+      @for (item of modes; track item) {
+        <a [href]="'#' + item" [attr.aria-current]="mode() === item ? 'page' : null">
+          {{ item[0].toUpperCase() + item.slice(1) }}
+        </a>
+      }
+    </nav>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="rail" aria-label="Source book">
+    <div class="rail-header">
+      <p class="eyebrow">Source book</p>
+      @if (current(); as record) {
+        <h2 lang="hi">{{ record.book.title }}</h2>
+      } @else {
+        <h2>Ācārāṅga Sūtra</h2>
+      }
+    </div>
+    <div class="rail-body">
+      <p class="eyebrow">Study places</p>
+      @if (personal.state().reading; as reading) {
+        <p>Reading · {{ numberOf(reading) }}</p>
+      } @else {
+        <p class="muted">Reading · No saved place</p>
+      }
+      @if (personal.state().listening; as listening) {
+        <p class="muted">Listening · {{ numberOf(listening.unit) }} · Paused</p>
+      } @else {
+        <p class="muted">Listening · No recording selected</p>
+      }
+      <a class="button" href="#browse">Browse chapters</a>
+    </div>
+  </aside>
+
+  <main id="main" tabindex="-1">
+    <div class="page" [style.--reading-size]="readingStyle()">
+      @if (personal.problem(); as problem) {
+        <p class="notice error" role="status">{{ problem }}</p>
+      }
+
+      @if (offline.updateReady()) {
+        <div class="notice actions" role="status">
+          <span>An update is ready.</span>
+          <button type="button" (click)="reload()">Apply update and reload</button>
+        </div>
+      }
+
+      @if (mode() !== 'settings' && !book()) {
+        @if (bookError()) {
+          <h1>The source book could not load</h1>
+          <p>Reconnect if you are offline, then try again.</p>
+          <p><button type="button" (click)="loadBook()">Try again</button></p>
+        } @else {
+          <p role="status">Loading source book…</p>
+        }
+      } @else {
+        @switch (mode()) {
+          @case ('read') {
+            @if (current(); as record) {
+              <div class="unit-head">
+                <div class="unit-meta">
+                  @if (record.book === book()?.companion) { <span>Book II</span> }
+                  <span>Chapter {{ record.chapter.number }} · Section {{ record.section.number }}</span>
+                  <span lang="hi">{{ record.chapter.title }}</span>
+                </div>
+                <h1 lang="hi">{{ record.section.title }}</h1>
+                <div class="unit-line">
+                  <span>Sutra {{ numberOf(record.ref) }}</span>
+                  <div class="actions">
+                    <button
+                      type="button"
+                      [attr.aria-label]="'Text size, ' + textSize() + '. Change size'"
+                      (click)="changeSize()"
+                    >{{ textSize() === 'standard' ? 'Text size' : textSize() === 'large' ? 'Large text' : 'Extra-large text' }}</button>
+                    <button
+                      type="button"
+                      [attr.aria-pressed]="bookmarkKeys().has(keyOf(record.ref))"
+                      (click)="toggleBookmark(record.ref)"
+                    >{{ bookmarkKeys().has(keyOf(record.ref)) ? 'Bookmarked' : 'Bookmark' }}</button>
+                  </div>
+                </div>
+              </div>
+
+              @if (unresolvedReading(); as unresolved) {
+                <p class="notice unavailable-reference">
+                  Saved reading place {{ numberOf(unresolved) }} ({{ unresolved.edition }}) is unavailable here.
+                </p>
+              }
+
+              <article class="sheet" aria-labelledby="meaning-title">
+                <div class="meaning-label">
+                  <h2 id="meaning-title" class="eyebrow">Hindi meaning</h2>
+                  <small>{{ statusOf(record.unit.status) }}</small>
+                </div>
+                <p class="reading-text" lang="hi">{{ record.unit.meaning }}</p>
+                @if (record.unit.prakrit; as original) {
+                  <details class="original">
+                    <summary>Original Prakrit</summary>
+                    <p class="reading-text" lang="pra-Deva">{{ original }}</p>
+                    @if (record.unit.prakritSource; as source) {
+                      <p class="muted">{{ source.label }} · {{ source.locator }}</p>
+                      <p class="muted">{{ source.note }}</p>
+                      <ul>
+                        @for (scan of source.pages; track scan.number) {
+                          <li><a [href]="scan.url">Scanned page {{ scan.number }}</a></li>
+                        }
+                      </ul>
+                    }
+                  </details>
+                } @else {
+                  <p class="original">Original Prakrit is unavailable for this sutra.</p>
+                }
+                @if (record.unit.explanation; as explanation) {
+                  <section aria-label="Explanation">
+                    <h2 class="eyebrow">Explanation</h2>
+                    <p class="reading-text" lang="hi">{{ explanation }}</p>
+                  </section>
+                }
+              </article>
+
+              <nav class="passages" aria-label="Adjacent sutras">
+                <button type="button" [disabled]="currentIndex() <= 0" (click)="moveReading(-1)">← Previous sutra</button>
+                <button
+                  type="button"
+                  class="primary"
+                  [disabled]="currentIndex() >= ordered().length - 1"
+                  (click)="moveReading(1)"
+                >Next sutra →</button>
+              </nav>
+
+              @if (record.book; as volume) {
+                <details class="source">
+                  <summary>Source &amp; edition</summary>
+                  <p>{{ volume.source.note }}</p>
+                  <p><a [href]="volume.source.url">{{ volume.source.label }}</a></p>
+                  <p>Hindi meaning revision {{ volume.revision }}.</p>
+                </details>
+              }
+            }
+          }
+
+          @case ('browse') {
+              <h1>Browse chapters</h1>
+              <p class="muted">Hindi meanings are available to read. Current audio is unavailable.</p>
+              @if (offline.status() === 'ready') {
+                <p>Reading is ready offline.</p>
+              } @else {
+                <p><a href="#settings">Check offline reading</a></p>
+              }
+
+              @for (volume of volumes(); track volume.id) {
+                <section>
+                <h2 lang="hi">{{ volume.title }}</h2>
+                @if (volume.facsimile; as scan) {
+                  <p><a [href]="scan.url">Original Prakrit scan · pages {{ scan.firstPage }}–{{ scan.lastPage }}</a> <small>(online)</small></p>
+                }
+                @if (volume === book()?.companion) {
+                  <p class="muted">Draft Hindi meanings are available for the lessons listed below. <a [href]="volume.source.url">Browse all 16 lectures in Jacobi’s English translation</a>.</p>
+                }
+                <ol class="chapter-list">
+                @for (chapter of volume.chapters; track chapter.number) {
+                  <li>
+                    @if (chapter.sections.length) {
+                      <details>
+                        <summary>
+                          <span class="chapter-title">
+                            Chapter {{ chapter.number }} · <span lang="hi">{{ chapter.title }}</span>
+                          </span>
+                        </summary>
+                        <div class="section-list">
+                          @for (section of chapter.sections; track section.number) {
+                            <details>
+                              <summary>Section {{ section.number }} · <span lang="hi">{{ section.title }}</span></summary>
+                              <div class="unit-list">
+                                @for (unit of section.units; track unit.n) {
+                                  <button
+                                    type="button"
+                                    (click)="openReading(reference(volume, chapter.number, section.number, unit.n))"
+                                  >Sutra {{ chapter.number }}.{{ section.number }}.{{ unit.n }}</button>
+                                }
+                              </div>
+                            </details>
+                          }
+                        </div>
+                      </details>
+                    } @else {
+                      <div class="chapter-row">
+                        <span class="chapter-title">
+                          Chapter {{ chapter.number }} · <span lang="hi">{{ chapter.title }}</span>
+                        </span>
+                        <small>Lost chapter</small>
+                      </div>
+                      @if (chapter.note; as note) {
+                        <small>{{ note }}</small>
+                      }
+                    }
+                  </li>
+                }
+                </ol>
+                </section>
+              }
+          }
+
+          @case ('listen') {
+            <h1>Listen</h1>
+            <div class="sheet panel">
+              <h2>Audio unavailable</h2>
+              @if (current(); as record) {
+                <p>There is no current Hindi meaning recording for Sutra {{ numberOf(record.ref) }}.</p>
+                <a class="button primary" href="#read">Read sutra {{ numberOf(record.ref) }}</a>
+              }
+              @if (personal.state().listening; as saved) {
+                <div class="notice">
+                  <p><strong>Saved listening place · Paused</strong></p>
+                  <p>Sutra {{ numberOf(saved.unit) }} ({{ saved.unit.edition }})</p>
+                  <p>Recording {{ saved.recordingId }} · revision {{ saved.recordingRevision }} · {{ saved.seconds }} s</p>
+                  <p>This recording is unavailable. Its saved position has been kept.</p>
+                </div>
+              } @else {
+                <p class="muted">Listening place · No recording selected</p>
+              }
+            </div>
+          }
+
+          @case ('bookmarks') {
+            <h1>Bookmarks</h1>
+            @if (personal.state().bookmarks.length) {
+              <ul class="bookmark-list">
+                @for (bookmark of personal.state().bookmarks; track keyOf(bookmark)) {
+                  <li class="bookmark-row">
+                    <div>
+                      @if (resolve(bookmark); as record) {
+                        <strong>Sutra {{ numberOf(bookmark) }}</strong>
+                        <p lang="hi">{{ record.chapter.title }} · {{ record.section.title }}</p>
+                      } @else {
+                        <strong>Sutra {{ numberOf(bookmark) }} · Unavailable</strong>
+                        <p>{{ bookmark.edition }}</p>
+                      }
+                    </div>
+                    <div class="actions">
+                      @if (resolve(bookmark)) {
+                        <button type="button" (click)="openReading(bookmark)">Read sutra {{ numberOf(bookmark) }}</button>
+                      }
+                      <button
+                        type="button"
+                        [attr.aria-label]="'Remove bookmark for sutra ' + numberOf(bookmark)"
+                        (click)="removeBookmark(bookmark)"
+                      >Remove bookmark</button>
+                    </div>
+                  </li>
+                }
+              </ul>
+            } @else {
+              <p class="notice">Bookmark a sutra in Read to find it here later.</p>
+            }
+          }
+
+          @case ('settings') {
+            <h1>Settings</h1>
+            <section class="sheet panel" aria-labelledby="offline-title">
+              <h2 id="offline-title">Offline reading</h2>
+              <div aria-live="polite">
+                @switch (offline.status()) {
+                  @case ('ready') {
+                    <p>Ready to read offline on this device.</p>
+                  }
+                  @case ('checking') {
+                    <p>Checking the offline reading resources…</p>
+                  }
+                  @case ('incomplete') {
+                    <p>Offline reading is not ready. Connect and check again.</p>
+                  }
+                  @case ('unsupported') {
+                    <p>Offline preparation is unavailable in this session.</p>
+                  }
+                }
+              </div>
+              @if (offline.status() === 'incomplete') {
+                <button type="button" (click)="offline.check()">Check again</button>
+              }
+              <p class="muted">There is no current audio to save for offline listening.</p>
+            </section>
+
+            <section class="sheet panel" aria-labelledby="backup-title">
+              <h2 id="backup-title">Personal backup</h2>
+              <p>Export your reading place, listening place, bookmarks and text size.</p>
+              <button type="button" (click)="exportBackup()" [disabled]="restore().kind === 'saving'">Export study backup</button>
+              <div class="backup-picker">
+                <label for="backup-file">Choose a JSON backup</label>
+                <input
+                  id="backup-file"
+                  type="file"
+                  accept=".json,application/json"
+                  (change)="chooseBackup($event)"
+                  [disabled]="restore().kind === 'saving'"
+                >
+              </div>
+
+              @if (restore(); as backup) {
+                @if (backup.kind === 'reading') {
+                  <p class="notice" role="status">Reading backup…</p>
+                  <button type="button" (click)="cancelBackup()">Cancel</button>
+                }
+                @if (backup.kind === 'error') {
+                  <p class="notice error" role="alert">{{ backup.message }}</p>
+                }
+                @if (backup.kind === 'preview' || backup.kind === 'saving') {
+                  <section class="notice backup-review" aria-labelledby="backup-review">
+                    <h3 id="backup-review" tabindex="-1">Review backup</h3>
+                    <p>Replacing will overwrite this device’s saved study history.</p>
+                    <dl>
+                      <dt>Reading</dt>
+                      <dd>
+                        @if (backup.state.reading; as reading) {
+                          Sutra {{ numberOf(reading) }} · {{ reading.edition }}
+                          @if (!resolve(reading)) { · Unavailable }
+                        } @else {
+                          No saved place
+                        }
+                      </dd>
+                      <dt>Listening</dt>
+                      <dd>
+                        @if (backup.state.listening; as listening) {
+                          Sutra {{ numberOf(listening.unit) }} · {{ listening.unit.edition }} · {{ listening.seconds }} s · Paused
+                          <br>{{ listening.recordingId }} · {{ listening.recordingRevision }} · Unavailable
+                        } @else {
+                          No saved place
+                        }
+                      </dd>
+                      <dt>Bookmarks</dt>
+                      <dd>{{ backup.state.bookmarks.length }}</dd>
+                      <dt>Text size</dt>
+                      <dd>{{ backup.state.preferences.textSize }}</dd>
+                    </dl>
+                    @if (unresolvedCount(backup.state); as count) {
+                      <p>Unavailable references kept · {{ count }}</p>
+                    }
+                    @if (backup.kind === 'preview' && backup.error) {
+                      <p class="notice error" role="alert">{{ backup.error }}</p>
+                    }
+                    <div class="actions">
+                      <button type="button" (click)="cancelBackup()" [disabled]="backup.kind === 'saving'">Cancel</button>
+                      <button
+                        type="button"
+                        class="primary"
+                        (click)="replaceBackup()"
+                        [disabled]="backup.kind === 'saving'"
+                      >{{ backup.kind === 'saving' ? 'Replacing study history…' : 'Replace study history' }}</button>
+                    </div>
+                  </section>
+                }
+                @if (backup.kind === 'success') {
+                  <p class="notice" role="status">
+                    Study history replaced. Listening is paused.
+                    @if (backup.unresolved) { Unavailable references kept · {{ backup.unresolved }}. }
+                  </p>
+                }
+              }
+            </section>
+          }
+        }
+      }
+    </div>
+  </main>
+</div>

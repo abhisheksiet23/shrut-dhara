@@ -1,0 +1,61 @@
+{
+  "edition": "acharanga:1:jacobi1884",
+  "chapter": 1,
+  "section": 2,
+  "source": {
+    "label": "Hermann Jacobi, Āyāraṃga Sutta, 1882",
+    "note": "Transliterated into Devanagari from the 1882 printed Prakrit. Transcription and alignment await qualified review.",
+    "pages": [
+      {
+        "number": 2,
+        "file": "jacobi1882-page2.jpg",
+        "url": "https://jainqq.org/explore/011127/16",
+        "sha256": "bc1afa363139178b9f3ac7a589a876dc9b53ec5a7686a881e6fc2c281321e975"
+      },
+      {
+        "number": 3,
+        "file": "jacobi1882-page3.jpg",
+        "url": "https://jainqq.org/explore/011127/17",
+        "sha256": "a6ceb386ad14e5e5b88b46f811cb0542ec9069768d182851c2c494b4eb0de243"
+      }
+    ]
+  },
+  "units": [
+    {
+      "n": 1,
+      "pages": [2],
+      "locator": "§1",
+      "roman": "aṭṭe loe parijuṇṇe dussaṃbohe avijāṇae, assiṃ loe pavvahie tattha tattha puḍho pāsa āturā paritāveṃti."
+    },
+    {
+      "n": 2,
+      "pages": [2],
+      "locator": "§2",
+      "roman": "saṃti pāṇā puḍho siyā, lajjamāṇā puḍho pāsa; aṇagārā ’mo tti ege pavayamāṇā, jam iṇaṃ virūvarūvehiṃ satthehiṃ puḍhavikammasamāraṃbheṇaṃ puḍhavisatthaṃ samāraṃbhamāṇe aṇegarūve pāṇe vihiṃsai."
+    },
+    {
+      "n": 3,
+      "pages": [2],
+      "locator": "§3 plus the opening of §4 up to (vā aṃtie)",
+      "roman": "tattha khalu bhagavayā parinnā paveiyā: imassa c’ eva jīviyassa parivaṃdaṇamāṇaṇapūyaṇāe jāimaraṇamoyaṇāe dukkhaparighāyaheuṃ se sayam eva puḍhavisatthaṃ samāraṃbhati, annehiṃ vā samāraṃbhāvei, anne vā puḍhavisatthaṃ samāraṃbhaṃte samaṇujāṇai. taṃ se ahiyāe, taṃ abohīe; se taṃ saṃbujjhamāṇe āyāṇīyaṃ samuṭṭhāe soccā khalu bhagavao aṇagārāṇaṃ (vā aṃtie)."
+    },
+    {
+      "n": 4,
+      "pages": [2],
+      "locator": "§4 from ihaṃ egesiṃ",
+      "roman": "ihaṃ egesiṃ nāyaṃ bhavati: esa khalu gaṃthe, esa khalu mohe, esa khalu māre, esa khalu narae, icc atthaṃ gaḍhie loe, jam iṇaṃ virūvarūvehiṃ satthehiṃ puḍhavikammasamāraṃbheṇaṃ puḍhavisatthaṃ samāraṃbhamāṇe anne aṇegarūve pāṇe vihiṃsai. se bemi."
+    },
+    {
+      "n": 5,
+      "pages": [2, 3],
+      "locator": "§5, with printed repetition markers retained here for the importer",
+      "roman": "app ege aṃdhaṃ abbhe, app ege aṃdhaṃ acche; app ege pāyaṃ abbhe, app ege pāyaṃ acche; app ege gupphaṃ abbhe, (app ege gupphaṃ acche); app ege jaṃghaṃ abbhe 2; app ege jāṇuṃ abbhe 2; app ege ūruṃ abbhe 2; app ege kaḍiṃ abbhe 2; app ege nābhiṃ abbhe 2; app ege udaraṃ abbhe 2; app ege piṭṭhiṃ abbhe 2; app ege pāsaṃ abbhe 2; app ege uraṃ abbhe 2; app ege hiyaṃ abbhe 2; app ege thaṇaṃ abbhe 2; app ege khaṃdhaṃ abbhe 2; app ege bāhuṃ abbhe 2; app ege hatthaṃ abbhe 2; app ege aṃguliṃ abbhe 2; app ege nahaṃ abbhe 2; app ege gīvaṃ abbhe 2; app ege haṇuṃ abbhe 2; app ege huṭṭhaṃ abbhe 2; app ege daṃtaṃ abbhe 2; app ege jibbhaṃ abbhe 2; app ege tāluṃ abbhe 2; app ege galaṃ abbhe 2; app ege gaṃḍaṃ abbhe 2; app ege kaṇṇaṃ abbhe 2; app ege nāsaṃ abbhe 2; app ege acchiṃ abbhe 2; app ege bhamuhaṃ abbhe 2; app ege nilāḍaṃ abbhe 2; app ege sīsaṃ abbhe 2; app ege saṃpamārae, app ege uddavae."
+    },
+    {
+      "n": 6,
+      "pages": [3],
+      "locator": "§6, ending before the lesson colophon",
+      "roman": "ettha satthaṃ samāraṃbhamāṇassa icc ete samāraṃbhā aparinnāyā bhavaṃti. ettha satthaṃ asamāraṃbhamāṇassa icc ete samāraṃbhā parinnāyā bhavaṃti. taṃ parinnāya mehāvī n eva sayaṃ puḍhavisatthaṃ samāraṃbhejjā, n eva annehiṃ puḍhavisatthaṃ samāraṃbhāvejjā, anne puḍhavisatthaṃ samāraṃbhaṃte na samaṇujāṇejjā. jass’ ete puḍhavikammasamāraṃbhā parinnāyā bhavaṃti, se hu muṇī parinnāyakamme tti bemi."
+    }
+  ]
+}

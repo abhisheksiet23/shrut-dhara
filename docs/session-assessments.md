@@ -9,6 +9,12 @@ Self-assessments by the agent unless stated. Scores: 0 failed, 1 partial, 2 evid
 - Gap: no closeout assessment accompanies the two later 22 Nov implementation commits; no retrospective scores assigned. README and implementation report describe an older candidate. Savings unknown. Next: confirm this is the office work intended, then migrate and execute browser checks; no content generation or deployment.
 - Owner correction: intended work is from 2 Dec, so continuity for that handoff remains unknown; the recovery above covers only the older checkout. All remote heads checked: only `main` at `7c217c1`. Recent available chat listing has no matching office work. Next: identify the office tool/chat or transfer unpublished changes before implementation.
 
+## 2026-12-02 · Ācārāṅga intake and production release · workstream: sutra-study
+
+- Candidate `75980f8`. Committed the rebuild and source packets, then verified the production release over HTTPS and in Chromium. [Verification](implementation-checks.md) · [Resume point](workstreams/sutra-study.md)
+- Factors: continuity 2 (recovered the tested candidate, prior deployment and intake method). Decision fidelity 2 (released the authorized source-backed drafts and paused remaining intake). Evidence freshness 2 (same tested artifact verified on the public domain). Retrieval economy 1 (used prior proof and targeted fresh checks). Project separation 2 (retained the old comparison app and scoped commits to Shrut Dhara). Review independence 0 (release checks were performed by the authoring agent and qualified textual review is pending).
+- Savings unknown. Next intake starts at Book II, Lesson 1.3.
+
 ## 2026-11-22 · context adoption · workstream: sutra-study
 
 - Candidate: `f71ccb2` + uncommitted tree. Read-only review of docs and file tree, then added AGENTS.md, the workstream checkpoint and this file. No application source read or changed.

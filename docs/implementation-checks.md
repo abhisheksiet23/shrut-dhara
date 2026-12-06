@@ -20,6 +20,12 @@ Observed, not explained:
 
 Touch was simulated with synthetic events. No real phone, Firefox, long-sutra scrolling by hand, screen reader or offline reading check was run. Earlier entries' audio-sample claims do not apply to this candidate.
 
+## 2 December 2026 · Ācārāṅga production update
+
+Source commit `75980f8` contains the Angular rebuild and intake tools. Its production build and all three local Chromium tests passed. Vercel deployment `dpl_4CbRMAdKhHKpumNvYkzmHFxm6soY` reached Ready and was promoted to the existing production domain. All 19 public HTTPS responses matched the tested build byte-for-byte. The main bundle is `main-7MPPXL3A.js` with SHA-256 `4453ee79a889b91e14a3b89df627bc1158064374f3e1ec879ea4ba6a05741fa1`. A fresh Chromium context at 390×844 opened Book II, Lesson 1.2, Sutra 7 through Browse, rendered draft Hindi and Prakrit, and verified the link to printed page 53. [Production reader](https://shrutdhara.vercel.app/) · [Vercel deployment](https://vercel.com/abhishek-9299/shrutdhara/4CbRMAdKhHKpumNvYkzmHFxm6soY) · [Source packet](../rebuild-v2/docs/content-intake/acharanga-2-1-2.json)
+
+## Earlier verification
+
 22 November 2026, sutra-centred implementation on `f71ccb2` plus the current uncommitted working tree, including the pre-existing narration-manifest corrections. Production build `main-TTCKKONS.js` passed. `npm test`: 20 web tests plus five prototype tests pass, including source order/adjacency, missing-unit boundaries, asset bytes/SHA-256, backward-compatible backup parsing and data-preserving IndexedDB v1→v2 upgrade with old-writer fencing. New exports use backup v2; v1 imports remain supported.
 
 The local app now has a shared 48-reference study catalogue, seven first-uddeshaka Hindi meaning drafts with individual AI recordings, same-sutra Read/Listen links, replay and adjacent controls near the player, persistent mini-player, bookmarks from either mode and separate retained positions for each recording. Earlier commentary/fixture paths remain available. These seven source-bounded recordings are a **review sample**, not a qualified translation or complete approved chapter; the other 41 meanings/audio and original Prakrit are explicitly pending. [Source and implementation design](sutra-journey-design.md) · [review sample credits](../web/public/narration/meaning-v1/credits.txt).

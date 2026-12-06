@@ -1,0 +1,79 @@
+{
+  "edition": "acharanga:1:jacobi1884",
+  "chapter": 1,
+  "section": 3,
+  "source": {
+    "label": "Hermann Jacobi, Āyāraṃga Sutta, 1882",
+    "note": "Transliterated from the printed Prakrit. The edition’s abbreviated repetitions are expanded. Transcription and alignment await qualified review.",
+    "pages": [
+      {
+        "number": 2,
+        "file": "jacobi1882-page2.jpg",
+        "url": "https://jainqq.org/explore/011127/16",
+        "sha256": "bc1afa363139178b9f3ac7a589a876dc9b53ec5a7686a881e6fc2c281321e975"
+      },
+      {
+        "number": 3,
+        "file": "jacobi1882-page3.jpg",
+        "url": "https://jainqq.org/explore/011127/17",
+        "sha256": "a6ceb386ad14e5e5b88b46f811cb0542ec9069768d182851c2c494b4eb0de243"
+      },
+      {
+        "number": 4,
+        "file": "jacobi1882-page4.jpg",
+        "url": "https://jainqq.org/explore/011127/18",
+        "sha256": "196520f661b015a1ab572550adab76d48173e6e41da92993c7938d1251d8a038"
+      }
+    ]
+  },
+  "units": [
+    {
+      "n": 1,
+      "pages": [3],
+      "locator": "I.1.3 §1",
+      "roman": "se bemi, jahā: aṇagāre ujjukaḍe niyāga-paḍivanne amāyaṃ kuvvamāṇe viyāhie."
+    },
+    {
+      "n": 2,
+      "pages": [3],
+      "locator": "I.1.3 §2",
+      "roman": "jāe saddhāe nikkhaṃto, tāṃ eva aṇupālijjā viyahittu visottiyaṃ, paṇayā vīrā mahāvīhiṃ logaṃ ca āṇāe ahisamecca akutobhayaṃ se bemi."
+    },
+    {
+      "n": 3,
+      "pages": [3],
+      "locator": "I.1.3 §3",
+      "roman": "n eva sayaṃ logaṃ abbhāikkhejjā, n eva attāṇaṃ abbhāikkhejjā; je logaṃ abbhāikkhai, se attāṇaṃ abbhāikkhai; je attāṇaṃ abbhāikkhai, se logaṃ abbhāikkhai."
+    },
+    {
+      "n": 4,
+      "pages": [3],
+      "locator": "I.1.3 §4",
+      "roman": "lajjamāṇā puḍho pāsa, aṇagārā ’mu tti ege pavayamāṇā, jam iṇaṃ virūvarūvehiṃ satthehiṃ udayakammasamāraṃbheṇa udayasatthaṃ samāraṃbhamāṇā anne aṇegarūve pāṇe vihiṃsaṃti."
+    },
+    {
+      "n": 5,
+      "pages": [3],
+      "locator": "I.1.3 §5",
+      "roman": "tattha khalu bhagavayā parinnā paveiyā: imassa c’ eva jīviyassa parivaṃdaṇamāṇaṇapūyaṇāe jāimaraṇamoyaṇāe dukkhaparighāyaheuṃ se sayam eva udayasatthaṃ samāraṃbhati, annehiṃ vā udayasatthaṃ samāraṃbhāveti, anne vā udayasatthaṃ samāraṃbhaṃte samaṇujāṇati."
+    },
+    {
+      "n": 6,
+      "pages": [3, 2],
+      "locator": "I.1.3 §6, with the editor’s reference to I.1.2 §4",
+      "roman": "taṃ se ahiyāe, se abohīe se taṃ saṃbujjhamāṇe āyāṇīyaṃ samuṭṭhāe soccā khalu bhagavao aṇagārāṇaṃ (vā aṃtie), ihaṃ egesiṃ nāyaṃ bhavati: esa khalu gaṃthe, esa khalu mohe, esa khalu māre, esa khalu narae, icc atthaṃ gaḍhie loe, jam iṇaṃ virūvarūvehiṃ satthehiṃ udayakammasamāraṃbheṇaṃ udayasatthaṃ samāraṃbhamāṇe anne aṇegarūve pāṇe vihiṃsai. se bemi."
+    },
+    {
+      "n": 7,
+      "pages": [3, 4],
+      "locator": "I.1.3 §7 across both pages",
+      "roman": "saṃti pāṇā udayanissiyā jīvā aṇege, ihaṃ ca khalu bho aṇagārāṇaṃ udayaṃ jīvā viyāhiyā. satthaṃ c’ ettha aṇuvīi pāsa puḍho satthaṃ paveiyaṃ. aduvā adinnādāṇaṃ. kappai no kappai no pāuṃ aduvā vibhūsāe. puḍho satthehiṃ viuṭṭaṃti. ettha vi tesiṃ no nikaraṇāe. ettha satthaṃ samāraṃbhamāṇassa icc ee āraṃbhā aparinnāyā bhavaṃti. ettha satthaṃ asamāraṃbhamāṇassa icc ee āraṃbhā parinnāyā bhavaṃti."
+    },
+    {
+      "n": 8,
+      "pages": [4, 3],
+      "locator": "I.1.3 §8, with the editor’s reference to the end of I.1.2 §6",
+      "roman": "taṃ parinnāya mehāvī n eva sayaṃ udayasatthaṃ samāraṃbhejjā, n ev’ annehiṃ udayasatthaṃ samāraṃbhāvejjā, anne udayasatthaṃ samāraṃbhaṃte na samaṇujāṇejjā. jass’ ete udayakammasamāraṃbhā parinnāyā bhavaṃti, se hu muṇī parinnāyakamme tti bemi."
+    }
+  ]
+}

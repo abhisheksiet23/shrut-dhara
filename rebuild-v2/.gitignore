@@ -1,0 +1,6 @@
+/node_modules/
+/dist/
+/.angular/
+/.npm-cache/
+/docs/content-intake/evidence/ocr-engine/
+/docs/content-intake/evidence/raw-ocr/
