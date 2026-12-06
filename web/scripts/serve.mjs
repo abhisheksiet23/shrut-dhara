@@ -4,7 +4,7 @@ import { createReadStream } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
-const root = path.resolve(fileURLToPath(new URL('../dist/shrutdhara/browser', import.meta.url)));
+const root = path.resolve(process.env.SERVE_ROOT ?? fileURLToPath(new URL('../dist/shrutdhara/browser', import.meta.url)));
 const types = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',

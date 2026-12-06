@@ -222,6 +222,7 @@ export class SutraReader implements AfterViewInit, OnDestroy {
   private async restore(): Promise<void> {
     const generation = ++this.generation;
     this.restoring = true;
+    delete document.documentElement.dataset['restored'];
     await document.fonts.ready;
     requestAnimationFrame(() => {
       if (generation !== this.generation) return;
@@ -233,6 +234,7 @@ export class SutraReader implements AfterViewInit, OnDestroy {
       requestAnimationFrame(() => {
         if (generation !== this.generation) return;
         this.restoring = false;
+        document.documentElement.dataset['restored'] = 'true'; // lets tests and tools know scrolling is now tracked
         void this.capture().catch((error) => this.ui.error(error));
       });
     });
@@ -321,6 +323,7 @@ export class SutraReader implements AfterViewInit, OnDestroy {
     clearTimeout(this.scrollTimer);
     ++this.generation;
     document.documentElement.classList.remove('reading-page');
+    delete document.documentElement.dataset['restored'];
     this.application.readingFlusher = async () => {};
     if (this.session.owned() && !this.session.maintenance()) {
       this.restoring = false;

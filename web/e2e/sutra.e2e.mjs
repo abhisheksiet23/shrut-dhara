@@ -77,6 +77,8 @@ const savedReading = (page, sutraId) =>
   until(page, async () => (await readSaved(page))?.reading?.sutraId === sutraId, `saved place never became ${sutraId}`);
 
 async function scrollToSutra(page, sutraId) {
+  // Scrolling before the reader has restored its place is ignored, then overridden by the restore.
+  await page.waitForSelector('html[data-restored="true"]');
   await page.evaluate((target) => {
     const element = document.querySelector(`[data-id="${target}"]`);
     window.scrollTo(0, element.getBoundingClientRect().top + window.scrollY - 60);

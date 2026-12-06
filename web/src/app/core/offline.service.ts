@@ -24,6 +24,8 @@ export class OfflineService {
   readonly shellReady = signal(false);
   readonly updateWaiting = signal(false);
   readonly storageStatus = signal('Browser-managed storage');
+  private registration?: ServiceWorkerRegistration;
+  private activating = false;
   private controller?: AbortController;
   private task: Promise<void> = Promise.resolve();
 
@@ -31,6 +33,11 @@ export class OfflineService {
     if (!('serviceWorker' in navigator)) return;
     try {
       const registration = await navigator.serviceWorker.register('/sw.js', { scope: '/' });
+      this.registration = registration;
+      // After the learner asks for the update, the new worker takes over and this page loads its files.
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (this.activating) location.reload();
+      });
       this.shellReady.set(!!registration.active);
       this.updateWaiting.set(!!registration.waiting);
       registration.addEventListener('updatefound', () => {
@@ -44,6 +51,17 @@ export class OfflineService {
     } catch {
       this.ui.notify('Offline mode isn’t ready yet. You can keep using the app while online.');
     }
+  }
+
+  /** Ask the waiting worker to take over. Resolves false when nothing happens, so the caller can fall back to the close-every-window instructions. */
+  async activateUpdate(): Promise<boolean> {
+    const waiting = this.registration?.waiting;
+    if (!waiting) return false;
+    this.activating = true;
+    waiting.postMessage({ type: 'SKIP_WAITING' });
+    await new Promise((resolve) => setTimeout(resolve, 4000));
+    this.activating = false;
+    return false;
   }
 
   async reconcile(): Promise<void> {

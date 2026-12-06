@@ -63,6 +63,8 @@ export class ApplicationService {
   async prepareUpdate(): Promise<void> {
     await this.session.release();
     this.updatePrepared.set(true);
+    // Normally the page reloads here on the new version; if it does not, the banner tells the learner to close every window.
+    await this.offline.activateUpdate();
   }
 
   async removeAudio(): Promise<void> {
