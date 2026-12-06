@@ -1,6 +1,14 @@
 # Workstream: sutra-by-sutra study (Ācārāṅga)
 
-## Current checkpoint · 2 December 2026
+## Current checkpoint · 6 December 2026
+
+- **Boundary:** the `web/` Angular app, now with the new reading UI (chapter-long reader, Kesar/Shwet/Ratri themes, tabs Read, Saved and More; no Listen tab while audio is paused). All 283 units have status `live` in `web/public/content/acharanga-book1/book.json`; a draft disclosure line ends each uddeshaka. Listening, new meanings and new audio are untouched and still gated (SJ-G2, first-lesson sample).
+- **Candidate:** UI `2874e23`, merge of remote `75980f8`/`79cd518` as `387a9c3`, old pages removed in `aafcb0b`, assessment in `ca88737`, all on `origin/main`. Deployed with `vercel --prod` from the repo root (Git auto-deploy did not trigger); live bundle `main-6EM5TFTP.js`. This supersedes the 2 Dec statement below that production runs `rebuild-v2`; production now serves `web/` per `vercel.json`. How `rebuild-v2` relates to `web/` is not yet decided.
+- **Checks (on `2874e23`; deletion in `aafcb0b` rebuilt and retested locally only):** build ok; `npm test` 21/21; `npm run e2e` 9/9 after one first-run timeout in the resume-after-reload test (cause unknown, not reproduced in four reruns). Live: `check-deployment.mjs` passed, and a browser check saw 9 chapters, chapter 7 marked lost, Prakrit above Hindi, 7 draft lines in chapter 1, and Continue returning to sutra 1.1.6. Evidence: [deployment.json](../evidence/sutra-journey/deployment.json).
+- **Unknowns:** the other chapters' draft lines and layout were not inspected live; real phone, Firefox, screen reader, offline and dark theme remain unchecked; no qualified review, so nothing is `reviewed`; the "app update is ready" notice and the flaky timeout are unexplained.
+- **Next:** owner decides how `rebuild-v2` and `web/` relate; resume Book II, Lesson 1.3 intake from the 2 Dec checkpoint; run the real-phone checks (WBS 5.2); consider `vercel git connect` for automatic deploys.
+
+## Superseded checkpoint · 2 December 2026
 
 - [Production](https://shrutdhara.vercel.app/) runs the Angular rebuild in [rebuild-v2](../../rebuild-v2/README.md) at source commit `75980f8`. The existing app remains the historical comparison. [Deployment and verification](../implementation-checks.md)
 - Book I has 283 draft Hindi meanings and 21 draft Prakrit transcriptions in its first three lessons. Book II has 21 draft Hindi meanings and Prakrit transcriptions across its first two lessons, with individual scan links. The reader identifies the draft status. Qualified review and matching audio remain pending.
