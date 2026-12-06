@@ -1,6 +1,6 @@
 # ShrutDhara — work breakdown structure
 
-Date: 2026-12-06 · Baseline: candidate `7c217c1` (whole-book reader) · Source: [use-case specification 0.5](use-case-specification.md), [checkpoint](workstreams/sutra-study.md), [change plan](sutra-journey-change-plan.md), [checks](implementation-checks.md)
+Date: 2026-12-06 · Baseline: candidate `7c217c1` (whole-book reader) · Shipped: new reading UI `2874e23`, all 283 units `live` (draft disclosure line kept), live at https://shrutdhara.vercel.app · Source: [use-case specification 0.5](use-case-specification.md), [checkpoint](workstreams/sutra-study.md), [change plan](sutra-journey-change-plan.md), [checks](implementation-checks.md)
 
 Scope: take the whole first श्रुतस्कन्ध of the Ācārāṅga Sūtra (283 units, chapter 7 lost) from a built reader to a reviewed, publishable, phone-verified release. Out of scope: other Āgamas, topic search, sleep timer, gamified completion.
 
@@ -75,6 +75,8 @@ Done = Specified, Built or Verified as in the specification's tracking table. Ow
 ## 6 Listening (gated, deferred)
 
 Starts only after gate 3.4 and an owner decision (G-15).
+
+Status 2026-12-06: the Listen tab is removed from the app while audio is paused; nothing in this section has started.
 
 | WBS | Work package | Deliverable / done when | Depends | Owner |
 | --- | --- | --- | --- | --- |

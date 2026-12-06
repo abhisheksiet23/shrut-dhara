@@ -1,0 +1,134 @@
+{
+  "origin": "https://shrutdhara.vercel.app",
+  "checkedAt": "2026-12-06T15:01:21.740Z",
+  "main": "main-6EM5TFTP.js",
+  "audioRanges": 7,
+  "results": [
+    {
+      "path": "/",
+      "status": 200,
+      "sha256": "7aee7f315edafc12d43ef0468643a2cc5da94d0417410d426d519dab7c16cc97",
+      "bytes": 869
+    },
+    {
+      "path": "/study",
+      "status": 200,
+      "sha256": "7aee7f315edafc12d43ef0468643a2cc5da94d0417410d426d519dab7c16cc97",
+      "bytes": 869
+    },
+    {
+      "path": "/library",
+      "status": 200,
+      "sha256": "7aee7f315edafc12d43ef0468643a2cc5da94d0417410d426d519dab7c16cc97",
+      "bytes": 869
+    },
+    {
+      "path": "/read/acharanga:1:1:jacobi1884:1:1",
+      "status": 200,
+      "sha256": "7aee7f315edafc12d43ef0468643a2cc5da94d0417410d426d519dab7c16cc97",
+      "bytes": 869
+    },
+    {
+      "path": "/listen/acharanga:1:1:jacobi1884:1:1",
+      "status": 200,
+      "sha256": "7aee7f315edafc12d43ef0468643a2cc5da94d0417410d426d519dab7c16cc97",
+      "bytes": 869
+    },
+    {
+      "path": "/listen/commentary",
+      "status": 200,
+      "sha256": "7aee7f315edafc12d43ef0468643a2cc5da94d0417410d426d519dab7c16cc97",
+      "bytes": 869
+    },
+    {
+      "path": "/preview/read/fixture:reflection:1",
+      "status": 200,
+      "sha256": "7aee7f315edafc12d43ef0468643a2cc5da94d0417410d426d519dab7c16cc97",
+      "bytes": 869
+    },
+    {
+      "path": "/settings",
+      "status": 200,
+      "sha256": "7aee7f315edafc12d43ef0468643a2cc5da94d0417410d426d519dab7c16cc97",
+      "bytes": 869
+    },
+    {
+      "path": "/main-6EM5TFTP.js",
+      "status": 200,
+      "sha256": "c8f39f92503404acf56bc023c12226ab6ddd719b1654d0b4a6edc25fbacf4dfd",
+      "bytes": 270572
+    },
+    {
+      "path": "/sw.js",
+      "status": 200,
+      "sha256": "eee9ac2fe285755c685a326cff8c9d387f7c486e30b55e8b9a155dc41dc3f056",
+      "bytes": 22001
+    },
+    {
+      "path": "/content/shastraparijna-v2/study.json",
+      "status": 200,
+      "sha256": "adb0f5eff218797833a7461807695b3b4b224bbdd425accaede3f8d159489bda",
+      "bytes": 5981
+    },
+    {
+      "path": "/narration/meaning-v1/manifest.json",
+      "status": 200,
+      "sha256": "90b46481f9ccc195c65e5b91fd7e6e699627f7d0bd22bffc6cb071b06a8713e2",
+      "bytes": 2046
+    },
+    {
+      "path": "/narration/meaning-v1/credits.txt",
+      "status": 200,
+      "sha256": "eaf226a98158c9b4699b4db5465580391f9d968de4b494e7b404f50d4d6544e1",
+      "bytes": 1330
+    },
+    {
+      "path": "/narration/meaning-v1/transcript.txt",
+      "status": 200,
+      "sha256": "05b2e23a9139363bca54d6b9e8cb3f9b587c52a49c7c6f1621a56af255e08366",
+      "bytes": 4666
+    },
+    {
+      "path": "/narration/meaning-v1/u1-s1.mp3",
+      "status": 200,
+      "sha256": "41b405d3e7d41d3d162ebed55c59a31ee4209232c3004893ba62eefca951fa45",
+      "bytes": 94249
+    },
+    {
+      "path": "/narration/meaning-v1/u1-s2.mp3",
+      "status": 200,
+      "sha256": "e50fa3a7575d1abefd558c27949ea17042adc0321ee882ce085deac6409b9bdc",
+      "bytes": 127895
+    },
+    {
+      "path": "/narration/meaning-v1/u1-s3.mp3",
+      "status": 200,
+      "sha256": "74fa42ef9a16cdb88655319db202badee69c610c88f839642edb6d1c99fb2047",
+      "bytes": 109714
+    },
+    {
+      "path": "/narration/meaning-v1/u1-s4.mp3",
+      "status": 200,
+      "sha256": "bff4bc448eaa8144493b7e5bbc62cecb3791578c6a4b83b2a58bd0b303abd5b6",
+      "bytes": 180976
+    },
+    {
+      "path": "/narration/meaning-v1/u1-s5.mp3",
+      "status": 200,
+      "sha256": "36098ce6de99026a8a262cf63b1928d855d7953f59a39a28d83e04e1559e1d6e",
+      "bytes": 188081
+    },
+    {
+      "path": "/narration/meaning-v1/u1-s6.mp3",
+      "status": 200,
+      "sha256": "f5b38c14729a958577745ba499787769384255fd50175e3524a8377bc0e36c45",
+      "bytes": 144822
+    },
+    {
+      "path": "/narration/meaning-v1/u1-s7.mp3",
+      "status": 200,
+      "sha256": "d96983da7030649e97981d8912028cb4b0c29bf5d97a1dbb09c519239447e1f3",
+      "bytes": 233848
+    }
+  ]
+}

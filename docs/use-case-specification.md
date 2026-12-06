@@ -73,7 +73,7 @@ Done when: the selected chapter's components can each be traced to source, redis
 
 ### UC-02 Find available learning material · Actor: learner · Must
 
-**Current (7c217c1):** the catalogue is the whole first श्रुतस्कन्ध, 283 units in source order, Contents → chapter → uddeshaka → sutra. Chapter 7 is listed as Lost, and navigation skips it (6.5.6 → 8.1.1). Draft status is kept in data only and never shown (R-02 labelling for review state is therefore open, see G-09/G-16).
+**Current (7c217c1):** the catalogue is the whole first श्रुतस्कन्ध, 283 units in source order, Contents → chapter → uddeshaka → sutra. Chapter 7 is listed as Lost, and navigation skips it (6.5.6 → 8.1.1). **Shipped 2026-12-06 (`2874e23`, live at https://shrutdhara.vercel.app):** new reading UI (chapter-long reader, Kesar/Shwet/Ratri themes). All 283 units now carry status `live` in book.json; the review-state disclosure is a single draft line shown at the end of each uddeshaka (partly answers R-02 labelling; G-09/G-16 stay open until a qualified reader sets `reviewed`). The Listen tab is removed while audio is paused; older listening links go to Home.
 
 Precondition: installed catalog/content exists; catalog scope is G-02/G-06.
 
