@@ -1,166 +1,59 @@
 <a class="skip" href="#main" (click)="skip($event)">Skip to content</a>
-<aside class="sidebar">
-  <a class="brand" routerLink="/" aria-label="ShrutDhara home"
-    ><span class="brand-mark"><app-icon name="leaf" /></span
-    ><span>श्रुतधारा<small>SHRUTDHARA</small></span></a
-  >
-  <div class="nav-label">Menu</div>
-  <nav aria-label="Main">
-    @for (link of links; track link.path) {
-      <a
-        class="nav-link"
-        [routerLink]="link.path"
-        routerLinkActive="active"
-        [routerLinkActiveOptions]="{ exact: link.path === '/' }"
-        ><app-icon [name]="link.icon" /><span>{{ link.label }}</span>
-        @if (link.path === '/bookmarks' && study.state().bookmarks.length) {
-          <small>{{ study.state().bookmarks.length }}</small>
-        }
-      </a>
+@if (!session.owned()) {
+  <section class="sd-banner" aria-label="Active window">
+    @if (app.updatePrepared()) {
+      <p>
+        <strong>Ready to update.</strong> Close every ShrutDhara tab and window, then open the app
+        again.
+      </p>
+    } @else {
+      <p>
+        <strong>{{
+          session.supported() ? 'ShrutDhara is open in another window.' : 'This browser isn’t supported.'
+        }}</strong>
+        To keep your place safe, it works in one window at a time. Your progress stays in this
+        browser.
+      </p>
     }
-  </nav>
-  <div class="sidebar-bottom">
-    <div class="quiet-note">
-      <app-icon name="leaf" />
-      <p>Read a little. Understand deeply.<br /><span>There’s no hurry.</span></p>
-    </div>
-    <a routerLink="/settings" class="nav-link" routerLinkActive="active"
-      ><app-icon name="settings" />Settings</a
+    <button
+      class="btn quiet"
+      (click)="takeControl()"
+      [disabled]="session.acquiring() || !session.supported()"
     >
-    <div class="privacy-line"><app-icon name="lock" /> Private · No ads</div>
-  </div>
-</aside>
-<div class="workspace">
-  <header class="topbar">
-    <span class="breadcrumb"
-      ><b>{{ title() }}</b></span
-    >
-    <div class="top-actions">
-      @if (devBuild) {
-        <span class="prototype-label">Preview build</span>
-      }
-      <button class="icon-button" (click)="showSources()" aria-label="About this content">
-        <app-icon name="info" />
-      </button>
-    </div>
-  </header>
-  @if (!session.owned()) {
-    <section class="session-banner" aria-label="Active window">
-      @if (app.updatePrepared()) {
-        <div>
-          <strong>Ready to update</strong>
-          <p>Close every ShrutDhara tab and window, then open the app again. Playback is paused.</p>
-        </div>
-      } @else {
-        <div>
-          <strong>{{
-            session.supported()
-              ? 'ShrutDhara is open in another window'
-              : 'This browser isn’t supported'
-          }}</strong>
-          <p>
-            To keep your place safe, ShrutDhara works in one window at a time. Your progress stays
-            in this browser.
-          </p>
-        </div>
-      }
-      <button
-        class="button secondary"
-        (click)="takeControl()"
-        [disabled]="session.acquiring() || !session.supported()"
-      >
-        {{ session.acquiring() ? 'Waiting for the other window…' : 'Use this window' }}
-      </button>
-      @if (session.acquiring()) {
-        <button class="text-button" (click)="session.cancelRequest()">Cancel</button>
-      }
-    </section>
-  }
-  @if (study.failed()) {
-    <div class="session-banner error-banner" role="alert">
-      <p>Couldn’t open storage on this device. Your data hasn’t been changed.</p>
-      <button class="button secondary" (click)="retryStorage()">Try again</button>
-    </div>
-  }
-  @if (app.offline.updateWaiting() && !app.updatePrepared()) {
-    <section class="session-banner" aria-label="App update available">
-      <div>
-        <strong>An app update is ready</strong>
-        <p>
-          Your current study can continue. Open Settings to save your place and prepare the update.
-        </p>
-      </div>
-      <a class="button secondary" routerLink="/settings">Update options</a>
-    </section>
-  }
-  <main id="main" tabindex="-1"><router-outlet /></main>
-  <footer class="page-footer">
-    <span>ShrutDhara · Knowledge at your own pace.</span
-    ><button (click)="showSources()">About this content</button>
-  </footer>
-</div>
-<nav class="mobile-nav" aria-label="Main">
-  @for (link of mobileLinks; track link.path) {
-    <a
-      [routerLink]="link.path"
-      routerLinkActive="active"
-      [routerLinkActiveOptions]="{ exact: link.path === '/' }"
-      ><app-icon [name]="link.icon" /><span>{{ link.label }}</span></a
-    >
-  }
-</nav>
-@if (playback.prepared() && !isListening()) {
-  <section class="mini-player" aria-label="Now playing">
-    <app-icon name="headphones" /><button class="mini-title" [routerLink]="playerLink()">
-      <span>{{
-        playback.parts()[playback.part()]?.title ?? playback.recording()?.title
-      }}</span><small
-        >{{ playback.recording()?.title }} · {{ time(playback.position()) }}</small
-      ></button
-    ><button
-      class="icon-button"
-      (click)="togglePlayback()"
-      [attr.aria-label]="playback.running() ? 'Pause audio' : 'Play audio'"
-    >
-      <app-icon [name]="playback.running() ? 'pause' : 'play'" />
+      {{ session.acquiring() ? 'Waiting for the other window…' : 'Use this window' }}
     </button>
+    @if (session.acquiring()) {
+      <button class="txt" (click)="session.cancelRequest()">Cancel</button>
+    }
   </section>
 }
-<dialog #sources aria-labelledby="sources-title" (click)="backdrop($event, sources)">
-  <div class="dialog-heading">
-    <h2 id="sources-title">About this content</h2>
-    <button class="icon-button" (click)="sources.close()" aria-label="Close">
-      <app-icon name="close" />
-    </button>
+@if (study.failed()) {
+  <div class="sd-banner error" role="alert">
+    <p>Couldn’t open storage on this device. Your data hasn’t been changed.</p>
+    <button class="btn quiet" (click)="retryStorage()">Try again</button>
   </div>
-  <p>
-    Book 1 of the Ācārāṅga Sūtra, with Hindi meaning for each numbered unit in Jacobi’s 1884
-    English translation. The earlier connected chapter commentary and reading preview remain
-    separate from these sutra meanings.
-  </p>
-  <dl class="source-list">
-    <div>
-      <dt>Original text and references</dt>
-      <dd>Jacobi 1884 numbered units; Prakrit from the Āgamodaya Samiti 1916 edition where given</dd>
-    </div>
-    <div>
-      <dt>Hindi meaning and explanation</dt>
-      <dd>Hindi meaning written for each unit of Jacobi’s English translation</dd>
-    </div>
-    <div>
-      <dt>Listen</dt>
-      <dd>Audio for the Hindi meanings is being prepared</dd>
-    </div>
-    <div>
-      <dt>Fonts</dt>
-      <dd>Mukta, Hind and Noto Serif Devanagari, under the SIL Open Font License</dd>
-    </div>
-  </dl>
-  <p class="small-note">
-    We haven’t yet tested screen-off and call interruptions on real phones in Firefox and Chrome, so
-    background playback isn’t guaranteed on every device.
-  </p>
-</dialog>
+}
+@if (app.offline.updateWaiting() && !app.updatePrepared()) {
+  <section class="sd-banner" aria-label="App update available">
+    <p><strong>An app update is ready.</strong> Open More to save your place and prepare it.</p>
+    <a class="btn quiet" routerLink="/settings">Update options</a>
+  </section>
+}
+<main id="main" tabindex="-1" class="sd-main" [class.reading]="reading()">
+  <router-outlet />
+</main>
+@if (!reading()) {
+  <nav class="tabs" aria-label="Main">
+    @for (tab of tabs; track tab.path) {
+      <a [routerLink]="tab.path" [class.active]="isActive(tab.match)"
+        ><app-icon [name]="tab.icon" /><span>{{ tab.label }}</span
+        >@if (tab.path === '/bookmarks' && study.state().bookmarks.length) {
+          <span class="sr-only"> ({{ study.state().bookmarks.length }} saved)</span>
+        }</a
+      >
+    }
+  </nav>
+}
 <div id="toast" role="status" aria-live="polite" [class.visible]="!!ui.message()">
   {{ ui.message() }}
 </div>

@@ -1,19 +1,23 @@
 import { spawn } from 'node:child_process';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, readFile } from 'node:fs/promises';
 import { after, before, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 
 const BASE = 'http://127.0.0.1:4181';
-const FIRST = 'acharanga:1:1:jacobi1884:1:1';
-const id = (number, section = 1) => `acharanga:1:1:jacobi1884:${section}:${number}`;
+const id = (chapter, section, number) => `acharanga:1:${chapter}:jacobi1884:${section}:${number}`;
+const FIRST = id(1, 1, 1);
+const book = JSON.parse(await readFile('public/content/acharanga-book1/book.json', 'utf8'));
+const readable = book.chapters.filter((chapter) => chapter.sections.length);
+const UNIT_COUNT = book.chapters
+  .flatMap((chapter) => chapter.sections)
+  .reduce((total, section) => total + section.units.length, 0);
+const chapterUnits = (number) =>
+  book.chapters.find((chapter) => chapter.number === number).sections.reduce((n, s) => n + s.units.length, 0);
 let server, browser;
 
 before(async () => {
-  server = spawn(process.execPath, ['scripts/serve.mjs'], {
-    env: { ...process.env, PORT: '4181' },
-    stdio: 'ignore',
-  });
+  server = spawn(process.execPath, ['scripts/serve.mjs'], { env: { ...process.env, PORT: '4181' }, stdio: 'ignore' });
   for (let attempt = 0; attempt < 50; attempt++) {
     try {
       if ((await fetch(BASE)).ok) break;
@@ -21,11 +25,9 @@ before(async () => {
     await new Promise((resolve) => setTimeout(resolve, 100));
   }
   browser = await chromium.launch({
-    ...(process.env.E2E_CHROME
-      ? { executablePath: process.env.E2E_CHROME }
-      : { channel: 'chrome' }),
+    ...(process.env.E2E_CHROME ? { executablePath: process.env.E2E_CHROME } : { channel: 'chrome' }),
     headless: true,
-    args: ['--autoplay-policy=no-user-gesture-required', '--no-sandbox'],
+    args: ['--no-sandbox'],
   });
   await mkdir('../docs/evidence/sutra-journey', { recursive: true });
 });
@@ -35,17 +37,17 @@ after(async () => {
   server?.kill();
 });
 
-async function open(path = '/study', width = 390) {
-  const context = await browser.newContext({ viewport: { width, height: 844 } });
+async function open(path = '/', width = 390) {
+  const context = await browser.newContext({ viewport: { width, height: 844 }, hasTouch: true });
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (error) => errors.push(String(error)));
   await page.goto(BASE + path);
-  await page.locator('main h1').waitFor();
+  await page.locator('main h1, header h1').first().waitFor();
   return { context, page, errors };
 }
 
-async function saved(page) {
+async function readSaved(page) {
   return page.evaluate(async () => {
     const request = indexedDB.open('shrutdhara-v1');
     const db = await new Promise((resolve, reject) => {
@@ -62,65 +64,34 @@ async function saved(page) {
   });
 }
 
-describe('sutra study journey', () => {
-  it('keeps an unavailable saved audio reference without silently opening the first sutra', async () => {
-    const { context, page } = await open('/read/' + FIRST);
-    await page.waitForFunction(async () => {
-      const request = indexedDB.open('shrutdhara-v1');
-      const db = await new Promise((resolve) => {
-        request.onsuccess = () => resolve(request.result);
-      });
-      const transaction = db.transaction('personal', 'readwrite');
-      const store = transaction.objectStore('personal');
-      const envelope = await new Promise((resolve) => {
-        const request = store.get('personal');
-        request.onsuccess = () => resolve(request.result);
-      });
-      if (!envelope) {
-        db.close();
-        return false;
-      }
-      envelope.data.listening = {
-        recordingId: 'shastraparijna:hindi-meaning:sample-v1',
-        part: 99,
-        seconds: 34,
-      };
-      store.put(envelope);
-      await new Promise((resolve) => {
-        transaction.oncomplete = resolve;
-      });
-      db.close();
-      return true;
-    });
-    await page.goto(BASE + '/listen');
-    await page
-      .getByRole('heading', { name: 'This sutra reference is unavailable', exact: true })
-      .waitFor();
-    assert.equal((await saved(page)).listening.part, 99);
-    assert.equal(
-      await page.getByRole('button', { name: 'Play this sutra', exact: true }).count(),
-      0,
-    );
-    await context.close();
-  });
+async function until(page, check, label) {
+  for (let attempt = 0; attempt < 60; attempt++) {
+    const value = await check();
+    if (value) return value;
+    await page.waitForTimeout(100);
+  }
+  throw new Error(label);
+}
 
-  it('shows the full source order, opens exact meaning and supports adjacent/history navigation', async () => {
-    const { context, page, errors } = await open();
-    assert.equal(await page.locator('.sutra-row').count(), 48);
-    await page
-      .locator('.sutra-row')
-      .first()
-      .getByRole('link', { name: 'Read', exact: true })
-      .click();
-    await page.getByRole('heading', { name: 'Sutra 1.1.1', exact: true }).waitFor();
-    await page.getByRole('button', { name: 'Next sutra', exact: true }).click();
-    await page.getByRole('heading', { name: 'Sutra 1.1.2', exact: true }).waitFor();
-    await page.goBack();
-    await page.getByRole('heading', { name: 'Sutra 1.1.1', exact: true }).waitFor();
-    await page.screenshot({
-      path: '../docs/evidence/sutra-journey/reader-phone.png',
-      fullPage: true,
-    });
+const savedReading = (page, sutraId) =>
+  until(page, async () => (await readSaved(page))?.reading?.sutraId === sutraId, `saved place never became ${sutraId}`);
+
+async function scrollToSutra(page, sutraId) {
+  await page.evaluate((target) => {
+    const element = document.querySelector(`[data-id="${target}"]`);
+    window.scrollTo(0, element.getBoundingClientRect().top + window.scrollY - 60);
+  }, sutraId);
+}
+
+describe('ShrutDhara reading journey', () => {
+  it('opens on a Continue card and lists every chapter, marking the lost one', async () => {
+    const { context, page, errors } = await open('/');
+    await page.getByRole('link', { name: /Start reading/ }).waitFor();
+    assert.equal(await page.getByRole('navigation', { name: 'Main' }).getByRole('link').count(), 3);
+    await page.goto(BASE + '/study');
+    await page.locator('.chap').first().waitFor();
+    assert.equal(await page.locator('.chap').count(), book.chapters.length);
+    assert.match(await page.locator('.chap.lost').innerText(), /has not survived/);
     assert.equal(
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
       true,
@@ -129,142 +100,119 @@ describe('sutra study journey', () => {
     await context.close();
   });
 
-  it('plays the same sutra, bridges to reading and preserves independent positions and bookmarks', async () => {
-    const { context, page, errors } = await open('/listen/' + id(3));
-    await page.getByRole('button', { name: 'Play this sutra', exact: true }).click();
-    await page.waitForFunction(() =>
-      document.querySelector('.player-status')?.textContent.includes('Playing'),
+  it('shows a whole chapter on one page, Prakrit first then Hindi, with no label box', async () => {
+    const { context, page, errors } = await open('/read/' + FIRST);
+    await page.locator('.sutra').first().waitFor();
+    assert.equal(await page.locator('.sutra').count(), chapterUnits(1));
+    assert.equal(await page.getByText('Original Prakrit').count(), 0);
+    const order = await page.locator('.sutra').first().evaluate((el) =>
+      [...el.children].map((child) => child.className),
     );
-    await page.getByRole('button', { name: 'Forward 15 seconds', exact: true }).click();
-    await page.getByRole('button', { name: 'Pause audio', exact: true }).click();
-    const position = (await saved(page)).listening;
-    assert.equal(position.part, 2);
-    await page.getByRole('button', { name: 'Bookmark this sutra', exact: true }).click();
-    await page.getByRole('link', { name: 'Read this sutra', exact: true }).click();
-    await page.getByRole('heading', { name: 'Sutra 1.1.3', exact: true }).waitFor();
-    await page.getByRole('button', { name: 'Next sutra', exact: true }).click();
-    await page.getByRole('heading', { name: 'Sutra 1.1.4', exact: true }).waitFor();
-    await page.locator('.mini-player .mini-title').click();
-    await page.getByRole('heading', { name: 'Sutra 1.1.3', exact: true }).waitFor();
-    const after = await saved(page);
-    assert.equal(after.listening.part, 2);
-    assert.ok(after.listening.seconds >= position.seconds - 1);
-    assert.equal(after.reading.sutraId, id(4));
-    assert.ok(after.bookmarks.some((bookmark) => bookmark.sutraId === id(3)));
+    assert.deepEqual(order, ['sutra-head', 'prk', 'hin']);
+    const sizes = await page.evaluate(() => ({
+      hin: getComputedStyle(document.querySelector('.hin')).fontSize,
+      prk: getComputedStyle(document.querySelector('.prk')).fontSize,
+    }));
+    assert.equal(sizes.hin, '22px');
+    assert.equal(sizes.prk, '16px');
+    assert.equal(await page.locator('.draft-note').count(), 7);
+    await page.screenshot({ path: '../docs/evidence/sutra-journey/reader-phone.png' });
+    assert.deepEqual(errors, []);
+    await context.close();
+  });
+
+  it('saves the sutra you are on as you scroll, and resumes there after reload', async () => {
+    const { context, page, errors } = await open('/read/' + FIRST);
+    await page.locator('.sutra').first().waitFor();
+    const target = id(1, 3, 4);
+    await scrollToSutra(page, target);
+    await savedReading(page, target);
+    assert.equal((await readSaved(page)).reading.offset, 0);
+    await page.goto(BASE + '/read');
+    await page.locator('.sutra.current').waitFor();
+    assert.equal(await page.locator('.sutra.current').getAttribute('data-id'), target);
+    const top = await page.locator('.sutra.current').evaluate((el) => el.getBoundingClientRect().top);
+    assert.ok(top >= 0 && top < 160, `resumed sutra should sit at the top, was ${top}`);
+    await page.goto(BASE + '/');
+    assert.match(await page.locator('.continue .where').innerText(), /Sutra 1\.3\.4/);
+    assert.deepEqual(errors, []);
+    await context.close();
+  });
+
+  it('saves a sutra with the small bookmark and lists it under Saved', async () => {
+    const { context, page, errors } = await open('/read/' + id(3, 2, 4));
+    const mark = page.getByRole('button', { name: 'Save sutra 3.2.4', exact: true });
+    await mark.waitFor();
+    assert.ok((await mark.boundingBox()).width >= 44 && (await mark.boundingBox()).height >= 44);
+    await mark.click();
+    await page.getByRole('button', { name: 'Remove from Saved: sutra 3.2.4', exact: true }).waitFor();
+    await until(page, async () => (await readSaved(page))?.bookmarks?.some((b) => b.sutraId === id(3, 2, 4)), 'bookmark not saved');
+    await page.goto(BASE + '/bookmarks');
+    await page.getByText('Sutra 3.2.4').first().waitFor();
+    await page.getByRole('button', { name: /Remove saved/ }).click();
+    await page.getByText('Nothing saved yet').waitFor();
+    assert.deepEqual(errors, []);
+    await context.close();
+  });
+
+  it('jumps with the outline sheet and continues into the next chapter, skipping the lost one', async () => {
+    const { context, page, errors } = await open('/read/' + FIRST);
+    await page.locator('.sutra').first().waitFor();
+    await page.getByRole('button', { name: 'Outline of this chapter' }).click();
+    await page.locator('dialog.sheet[open] .outline-item').nth(2).click();
+    await savedReading(page, id(1, 3, 1));
+    const last6 = book.chapters.find((c) => c.number === 6);
+    const lastSection = last6.sections.at(-1);
+    await page.goto(BASE + '/read/' + id(6, lastSection.number, 1));
+    await page.getByRole("link", { name: /Continue/ }).click();
+    await page.waitForFunction(() => document.querySelector('header h1')?.textContent.includes('विमोक्ष'));
+    assert.match(new URL(page.url()).pathname, /acharanga:1:8:jacobi1884:1:1$/);
+    assert.deepEqual(errors, []);
+    await context.close();
+  });
+
+  it('hides the bars on tap, and changes text size and colour for good', async () => {
+    const { context, page, errors } = await open('/read/' + FIRST);
+    await page.locator('.hin').first().waitFor();
+    await page.locator('.hin').first().click();
+    await page.locator('.chrome-off').waitFor();
+    await page.locator('.hin').first().click();
+    await page.locator('.chrome-off').waitFor({ state: 'detached' });
+    await page.getByRole('button', { name: 'Text and colour' }).click();
+    await page.locator('dialog.sheet[open]').getByRole('button', { name: 'Larger' }).click();
+    await page.locator('dialog.sheet[open]').getByRole('button', { name: 'Ratri' }).click();
+    await until(page, async () => (await readSaved(page))?.preferences?.theme === 'night', 'theme not saved');
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'night');
+    await page.keyboard.press('Escape');
     await page.reload();
-    await page.getByRole('heading', { name: 'Sutra 1.1.3', exact: true }).waitFor();
-    assert.match(await page.locator('.player-status').innerText(), /Paused/);
+    await page.locator('.hin').first().waitFor();
+    assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.hin')).fontSize), '28px');
+    await page.screenshot({ path: '../docs/evidence/sutra-journey/reader-night.png' });
     assert.deepEqual(errors, []);
     await context.close();
   });
 
-  it('replays the current unit, auto-advances with matching text and stops at the sample boundary', async () => {
-    const { context, page, errors } = await open('/listen/' + FIRST);
-    await page.getByRole('button', { name: 'Play this sutra', exact: true }).click();
-    await page.waitForFunction(() =>
-      document.querySelector('.player-status')?.textContent.includes('Playing'),
-    );
-    await page.getByRole('button', { name: 'Replay this sutra', exact: true }).click();
-    assert.equal(await page.locator('main h1').innerText(), 'Sutra 1.1.1');
-    await page.locator('#sutra-seek').fill('10');
-    await page.locator('#sutra-seek').dispatchEvent('change');
-    await page
-      .getByRole('heading', { name: 'Sutra 1.1.2', exact: true })
-      .waitFor({ timeout: 12000 });
-    await page.getByRole('button', { name: 'Pause audio', exact: true }).click();
-    await page.goto(BASE + '/listen/' + id(7));
-    await page.getByRole('button', { name: 'Play this sutra', exact: true }).click();
-    await page.waitForFunction(() =>
-      document.querySelector('.player-status')?.textContent.includes('Playing'),
-    );
-    await page.locator('#sutra-seek').fill('28');
-    await page.locator('#sutra-seek').dispatchEvent('change');
-    await page.waitForFunction(
-      () =>
-        document.querySelector('.player-status')?.textContent.includes('End of the audio sample'),
-      { timeout: 12000 },
-    );
-    await page.getByRole('button', { name: 'Next sutra', exact: true }).click();
-    await page
-      .getByRole('heading', { name: 'Audio is not ready for this sutra', exact: true })
-      .waitFor();
-    assert.equal(await page.locator('main h1').innerText(), 'Sutra 1.2.1');
+  it('reaches the last chapter of the book and says it is the end', async () => {
+    const last = book.chapters.at(-1);
+    const section = last.sections.at(-1);
+    const { context, page, errors } = await open('/read/' + id(last.number, section.number, section.units.length));
+    await page.getByText('End of Book 1').waitFor();
+    assert.equal(UNIT_COUNT, 283);
+    assert.equal(readable.length, 8);
     assert.deepEqual(errors, []);
     await context.close();
   });
 
-  it('saves real meaning audio and reopens its deep link offline', async () => {
-    const { context, page, errors } = await open('/listen/' + id(4));
-    await page.getByRole('button', { name: 'Save audio sample', exact: true }).click();
-    await page.getByRole('button', { name: 'Saved for offline', exact: true }).waitFor();
-    await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
-    await context.setOffline(true);
-    await page.reload();
-    await page.getByRole('button', { name: 'Play this sutra', exact: true }).click();
-    await page.waitForFunction(() =>
-      document.querySelector('.player-status')?.textContent.includes('Playing'),
-    );
-    assert.doesNotMatch(await page.locator('.player-status').innerText(), /streaming/);
-    await page.getByRole('button', { name: 'Pause audio', exact: true }).click();
-    await page.screenshot({
-      path: '../docs/evidence/sutra-journey/listen-phone.png',
-      fullPage: true,
-    });
-    assert.equal(
-      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
-      true,
-    );
-    assert.deepEqual(errors, []);
-    await context.close();
-  });
-
-  it('retains commentary time independently when switching recordings', async () => {
-    const { context, page, errors } = await open('/listen/commentary');
-    await page.locator('.queue-item').nth(3).locator('button.icon-button').click();
-    await page.waitForFunction(() =>
-      document.querySelector('.player-status')?.textContent.includes('Playing'),
-    );
-    await page.getByRole('button', { name: 'Pause audio', exact: true }).click();
-    await page.getByRole('link', { name: 'Study contents', exact: false }).first().click();
-    await page
-      .locator('.sutra-row')
-      .first()
-      .getByRole('link', { name: 'Listen', exact: true })
-      .click();
-    await page.getByRole('button', { name: 'Play this sutra', exact: true }).click();
-    await page.waitForFunction(() =>
-      document.querySelector('.player-status')?.textContent.includes('Playing'),
-    );
-    await page.getByRole('button', { name: 'Pause audio', exact: true }).click();
-    const state = await saved(page);
-    assert.equal(state.listeningHistory['shastraparijna:hi:v1'].part, 3);
-    await page
-      .getByRole('link', { name: 'Earlier chapter commentary and saved position', exact: true })
-      .click();
-    await page.waitForFunction(() =>
-      document.querySelector('.player-status')?.textContent.includes('Section 4 of 7'),
-    );
-    assert.deepEqual(errors, []);
-    await context.close();
-  });
-
-  it('renders study and meaning layouts at desktop width with no overflow', async () => {
-    const { context, page, errors } = await open('/study', 1440);
-    await page.screenshot({
-      path: '../docs/evidence/sutra-journey/contents-desktop.png',
-      fullPage: true,
-    });
-    await page.goto(BASE + '/listen/' + id(5));
-    await page.getByRole('heading', { name: 'Sutra 1.1.5', exact: true }).waitFor();
-    await page.screenshot({
-      path: '../docs/evidence/sutra-journey/listen-desktop.png',
-      fullPage: true,
-    });
-    assert.equal(
-      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
-      true,
-    );
-    assert.deepEqual(errors, []);
-    await context.close();
+  it('keeps pages within the screen on phone and desktop', async () => {
+    for (const width of [360, 1440]) {
+      const { context, page, errors } = await open('/read/' + id(9, 1, 5), width);
+      await page.locator('.sutra').first().waitFor();
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `reader ${width}`);
+      await page.goto(BASE + '/settings');
+      await page.getByRole('heading', { name: 'More', exact: true }).waitFor();
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `more ${width}`);
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
   });
 });

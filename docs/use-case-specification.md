@@ -1,10 +1,12 @@
 # ShrutDhara — use-case specification
 
+Change 2026-12-06 (latest): spec reconciled to candidate `7c217c1` (whole-book reader; see [checkpoint](workstreams/sutra-study.md), [checks](implementation-checks.md)). Scope grew from शस्त्रपरिज्ञा to the whole first श्रुतस्कन्ध (chapters 1–9, 283 units, chapter 7 lost). Listening is suspended: the sample audio was retired and Listen pages say audio is being prepared. UC-04/05 and Q-03 are therefore deferred, not Built. Reading is Built: contents → chapter → uddeshaka → sutra, swipe/wheel navigation, saved place, bookmark. Statuses in the tracking table follow Identified → Specified → Built → Verified; Verified means author-run tests on this candidate only. Other dated notes below are history.
+
 Implementation authorization, 2026-11-22: owner requested app changes per the journey plan, delegating detailed object and UX design. [Implementation design](sutra-journey-design.md) records selected mechanisms and the first-uddeshaka draft boundary. Proposed defaults now used: continuous playback through consecutive available sutras; reading a matching sutra leaves playback running; explicit previous/next audio selection preserves playing/paused intent; missing units stop progression; no original-Prakrit recitation is implied. [Verification](implementation-checks.md) owns candidate-bound results. Editorial approval, physical-device evidence and deployment are not established by implementation.
 
 Change 2026-11-22: owner requires Hindi meaning in audio sutra by sutra, replacing the storified/connected chapter treatment. This changes the content acceptance basis of UC-01/UC-04; the seven-section review recording below is historical implementation evidence, not acceptance of the new direction. [Journey review](user-journey-review-2026-11-22.md) records observations; [proposed flows and backlog](sutra-journey-change-plan.md) define the next planning increment and open choices. No implementation or release was requested.
 
-Version: draft 0.4 · Date: 2026-11-21 · Platform decision: Angular web app/PWA, Android phones first
+Version: draft 0.5 · Date: 2026-12-06 · Platform decision: Angular web app/PWA, Android phones first
 
 Change 2026-11-21 (b): listening flows UC-04/UC-05 now run the AI-voice review narration of शस्त्रपरिज्ञा as seven sections with transcripts; the tone fixture is a developer-only check. R-02 and R-06 still govern, and the narration is unreviewed (G-03). Streaming while unsaved is allowed for ordinary listening; hands-free (Driving) use still requires the whole sequence saved locally. Observed only on desktop Chrome headless; G-01/G-14 remain open.
 
@@ -71,6 +73,8 @@ Done when: the selected chapter's components can each be traced to source, redis
 
 ### UC-02 Find available learning material · Actor: learner · Must
 
+**Current (7c217c1):** the catalogue is the whole first श्रुतस्कन्ध, 283 units in source order, Contents → chapter → uddeshaka → sutra. Chapter 7 is listed as Lost, and navigation skips it (6.5.6 → 8.1.1). Draft status is kept in data only and never shown (R-02 labelling for review state is therefore open, see G-09/G-16).
+
 Precondition: installed catalog/content exists; catalog scope is G-02/G-06.
 
 **UC-02.M Main:** Learner opens the collection or directly selects an available Agama/chapter. App shows chapter identity, references, component availability, and local audio availability. Learner inspects source information or enters an available journey.
@@ -82,6 +86,8 @@ Done when: the selected journey opens the requested content and the learner can 
 **UC-02.A2 Selection while offline:** installed components remain accessible; absent local content is clearly identified. Installation/retry behavior: G-06.
 
 ### UC-03 Read, resume, and bookmark · Actor: reader · Must
+
+**Current (7c217c1):** Built across the whole book. Added behaviour: swipe or end-of-page wheel moves to the adjacent sutra, crossing uddeshaka (1.1.7 ↔ 1.2.1) and chapter (6.5.6 ↔ 8.1.1) boundaries; nothing happens at 1.1.1; 9.4.16 shows "End of the first book". Prakrit in Devanagari is present for chapter 1 lesson 1 only; other meanings are drafts written from Jacobi's English.
 
 Precondition: selected sutra has publishable reading content under R-01/R-02; device is offline-capable.
 
@@ -95,7 +101,11 @@ Done when: full content is readable, navigation resolves to the correct adjacent
 
 **UC-03.A3 App terminated/reopened:** restore independently saved reading state; persistence timing/loss tolerance requires G-04.
 
-### UC-04 Listen offline and resume · Actor: listener · Must
+**UC-03.A4 Swipe or wheel at a boundary:** move to the adjacent verified unit across uddeshaka/chapter edges, skip a lost chapter with a visible note, and stop at the first and last unit of the book with an end message. Browser Back returns to the prior unit without advancing. A swipe alone never overwrites the listening position. Wheel moves only after the end of the page, so long meanings stay fully readable (answers UC-03.A1 for gestures; real-hand check pending, G-04).
+
+### UC-04 Listen offline and resume · Actor: listener · Must · DEFERRED
+
+**Current (7c217c1):** no audio ships. The earlier sample was retired because the text changed; Listen pages state that audio is being prepared and offer no Play. Nothing below is Built. The seven-unit review sample and its recordings from 22 Nov do not apply to this candidate. Resumption is gated by the first-lesson comparison and an owner decision (G-15).
 
 Precondition: reviewed chapter audio is installed and playable; R-03 evidence exists.
 
@@ -109,7 +119,9 @@ Done when: the local narration plays without network or paid service access, con
 
 **UC-04.A3 Complete playback:** v1 stops at the prepared chapter's end under UC-05 and does not infer chapter-understood/completed status. Later read/listened/both labels remain G-08.
 
-### UC-05 Prepare and use hands-free listening · Actor: listener · Must, support-dependent
+### UC-05 Prepare and use hands-free listening · Actor: listener · Must, support-dependent · DEFERRED
+
+**Current (7c217c1):** depends on UC-04 audio; not Built.
 
 Precondition: stopped/pre-drive preparation; supported Android/device route; chosen content is local.
 
@@ -215,28 +227,40 @@ Single authoritative register. Owner is the product owner unless a reviewer/spec
 | G-12 / H for restore proof | Does selected JSON v1 replace-after-preview restore preserve state on every failure? BRD §8; data/lifecycle | R-07/UC-07 and app design 0.4 define included data, cancellation, unresolved references and atomicity. VP-09 validates them. Merge is deferred; no cloud sync assumed | V1 decision resolved; execution open |
 | G-13 / H for ownership proof | Does the coarse single-study-owner protocol prevent stale writes/deadlock and provide recoverable handoff? Identified during web design; concurrency/data | R-08/UC-09 and app design 0.4 specify one owner, read-only secondary windows, no forced takeover, serialized maintenance and Retry/Cancel recovery. VP-10 must pass | V1 decision resolved; execution open |
 | G-14 / H for web listening claim | What browser suspension/termination, storage eviction, offline preparation, and timer limitations are acceptable within the web-only boundary? D-02 versus BRD §§4,8,12; environment/lifecycle | UC-04/05/07: run the web capability gate in app-design.md. Web delivery does not accept a weaker listening guarantee by implication | Open validation/acceptance gate |
+| G-15 / H for listening | When does audio resume? No audio exists for the whole-book candidate; new content needs new recording IDs and no timestamp migration. Source: checkpoint 2026-12-05 | UC-04/05, Q-03: keep deferred until the first-lesson Revision 2 comparison is done and the owner decides. Proposed: resume audio only after that decision, starting with one lesson | Open, owner decision |
+| G-16 / H for publication | How is per-sutra status (draft, compared, reviewed, approved) held and surfaced? The field is not yet in study.json and is never shown in the app. Qualified reviewer not named (see G-03) | UC-01/02/03, C-01: add the status field to the data. Proposed: show nothing per sutra until one reviewed lesson exists, then label reviewed vs draft; name the reviewer under G-03 | Open |
+| G-17 / M | Unrecovered office work from 2 Dec 2026: only `main` at `7c217c1` is visible remotely, and no matching chat was found | All flows: locate or transfer it before resuming implementation, so this status is not built on a stale base. Owner: product owner | Open |
+| G-18 / M | Ch6 lesson 3 was taken from a secondary copy (the sacred-texts page is missing). Chapter 7 is lost in the source. Unit numbering is edition-specific | UC-01/03: verify ch6 lesson 3 against the primary source; keep chapter 7 labelled Lost; keep the numbering concordance in docs/sources | Open |
+| G-19 / M | Unexplained runtime observations on 5 Dec: an "An app update is ready" notice in a fresh profile, and one saved-record timeout in the first e2e test that did not recur | UC-10, UC-03.A3: reproduce in a fresh profile and explain before any release claim. Do not clear user storage as a fix | Open |
+| G-20 / M | Rights for Agamodaya 1916 as primary source are likely public domain but unconfirmed; meanings are written from Jacobi's English, not from the Prakrit | UC-01, C-01 (extends G-03): confirm rights; proofread Prakrit against scans; keep drafts unreviewed | Open |
 
 ## Flow tracking and handoff
 
-The table records release standing. The local Angular development build exercises several flows with fixtures. Release verification remains subject to the content and device gates. “Draft” indicates consequential decisions remain. “Identified” indicates only an outline exists.
+Status vocabulary: Identified → Specified → Built → Verified. Verified here means author-run `npm test` (21 web + 5 prototype) and `npm run e2e` (13/13, Chrome headless, Windows) on `7c217c1`, with synthetic touch. No real phone, Firefox, screen reader, offline or independent review has been done. Pri follows the table below.
 
-| Flow | Priority | Status / blocking gaps |
-| --- | --- | --- |
-| UC-01.M, UC-01.A1, UC-01.A2 | Must prerequisite | Draft; G-02/G-03/G-09 |
-| UC-02.M, UC-02.A1, UC-02.A2 | Must | Draft; G-02/G-06/G-09 |
-| UC-03.M, UC-03.A1, UC-03.A2, UC-03.A3 | Must | Draft; G-02/G-04/G-09 |
-| UC-04.M, UC-04.A1, UC-04.A2, UC-04.A3 | Must | Draft; G-01/G-04/G-06/G-08 |
-| UC-05.M, UC-05.A1, UC-05.A2, UC-05.A3 | Must | Draft; G-01/G-07 |
-| UC-06.M, UC-06.A1, UC-06.A2 | Required before applicable updates | Draft; G-05/G-06 |
-| UC-07.M, UC-07.A1, UC-07.A2, UC-07.A3 | Must before daily use | Local export and restore implemented. Full G-05/G-12 execution pending. |
-| UC-09.M, UC-09.A1, UC-09.A2 | Must web recovery | Local single-owner flow implemented. Full G-13 execution pending. |
-| UC-10.M, UC-10.A1, UC-10.A2, UC-10.A3 | Must before daily use | Fixture saving, cache checks and removal implemented. Full G-06 execution pending. |
-| UC-08 | Long-term; allocation open | Identified; G-08/G-10 |
-| Q-01 | Required readability; accessibility target open | Draft; G-01/G-04/G-11 |
-| Q-02 | Must offline/privacy | Draft; G-06/G-12 |
-| Q-03 | Must on supported devices | Draft; G-01/G-04/G-07 |
-| Q-04 | Required preservation/recovery | Draft; G-04/G-05/G-12 |
-| C-01 | Must publication constraint | Draft; G-02/G-03 |
-| Q-05 | Required clarity; evaluation proposed | Draft; G-11 |
+| Flow | Pri | Status | Blocking gaps / note |
+| --- | --- | --- | --- |
+| UC-01.M, A1, A2 Publishable chapter | Must prerequisite | Specified; content draft | G-03/G-16/G-18/G-20. Rev 2 drafts not wired in |
+| UC-02.M Find material (whole-book contents, 283 units) | Must | Verified (e2e) | G-09/G-18 |
+| UC-02.A1 Missing/partial (ch7 Lost) | Must | Verified (e2e) | G-09 |
+| UC-02.A2 Offline selection | Must | Built, offline unproved | G-06/G-14 |
+| UC-03.M Read, resume, bookmark | Must | Verified (e2e) | G-04 resume tolerance |
+| UC-03.A1 Long sutra / large font | Must | Built, hand-scroll unproved | G-04 |
+| UC-03.A2 Chapter boundary | Must | Verified (e2e) | none |
+| UC-03.A3 Reopen restores place | Must | Verified (e2e) | G-04/G-19 |
+| UC-03.A4 Swipe/wheel at boundary (new) | Must | Verified (e2e, synthetic touch) | G-04 real touch |
+| UC-04.M, A1, A2, A3 Listen | Must | Deferred; no audio | G-15/G-01/G-06/G-08 |
+| UC-05.M, A1, A2, A3 Hands-free | Must | Deferred | G-15/G-01/G-07 |
+| UC-06.M, A1, A2 Corrected/expanded content | Required before updates | Specified | G-05/G-06 |
+| UC-07.M, A1, A2, A3 Export/restore | Must before daily use | Built (backup v2, restores v1/v2) | G-05/G-12 execution |
+| UC-08 Conveniences | Long-term | Identified | G-08/G-10 |
+| UC-09.M, A1, A2 Other window | Must web recovery | Built | G-13 execution |
+| UC-10.M, A1, A2, A3 App update | Must before daily use | Built; fresh-profile notice unexplained | G-06/G-19 |
+| Q-01 Readability/accessibility | Must | Specified; no screen-reader/dark-theme check; no overflow at 390/1440 | G-01/G-11 |
+| Q-02 Offline/privacy | Must | Specified; offline reading not run | G-06/G-12 |
+| Q-03 Audio continuity | Must on supported devices | Deferred | G-15 |
+| Q-04 Preservation/recovery | Must | Built in part; saved place/bookmark verified | G-05/G-12 |
+| Q-05 Meaningful understanding | Required | Identified | G-11 |
+| C-01 Publication integrity | Must | Specified; reviews and rights open | G-03/G-16/G-20 |
 
-Self-review covered actors/goals, events, data, and rules, plus known Android, publication, offline, update, and backup obligations. No independent review, device tests, rights verification, content validation, or comprehension study was executed. Ready now: targeted content investigation and UX exploration against these rules. Production handoff remains conditional on the named gaps; incompatible-update decisions do not block independent reader/audio exploration.
+Self-review (updated 2026-12-06) covered actors/goals, events, data, and rules, plus known Android, publication, offline, update, and backup obligations. No independent review, device tests, rights verification, content validation, or comprehension study was executed. Ready now: targeted content investigation and UX exploration against these rules. Production handoff remains conditional on the named gaps; incompatible-update decisions do not block independent reader/audio exploration.

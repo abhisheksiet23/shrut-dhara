@@ -8,72 +8,48 @@ import { ContentService } from '../core/content.service';
 
 @Component({
   imports: [RouterLink, Icon],
-  template: ` <div class="page-title">
-      <div class="eyebrow">Come back to these</div>
-      <h1>Bookmarks</h1>
-      <p>Sutras saved from reading or listening appear here.</p>
-    </div>
+  template: `
+    <header class="page-head">
+      <h1>Saved</h1>
+      <p>Sutras you marked to come back to.</p>
+    </header>
     @for (bookmark of study.state().bookmarks; track bookmark.sutraId) {
-      <article class="chapter-row">
-        <span class="square-icon"><app-icon name="bookmark" /></span>
-        <div>
-          <h3 lang="hi">{{ bookmark.title }}</h3>
-          @if (content.catalog()?.find(bookmark.sutraId); as sutra) {
-            <p>Book 1 · Study 1 · Uddeshaka {{ sutra.section }} · Sutra {{ sutra.reference }}</p>
-          } @else {
-            <p>
-              {{
-                bookmark.sutraId.startsWith('fixture:')
-                  ? 'Earlier reading preview'
-                  : 'Saved reference unavailable'
-              }}
-            </p>
-          }
-        </div>
-        <div class="chapter-actions">
-          <a
-            class="button secondary"
-            [routerLink]="[
-              bookmark.sutraId.startsWith('fixture:') ? '/preview/read' : '/read',
-              bookmark.sutraId,
-            ]"
-            >Read <app-icon name="arrow"
-          /></a>
-          @if (hasAudio(bookmark.sutraId)) {
-            <a class="button secondary" [routerLink]="['/listen', bookmark.sutraId]"
-              >Listen<app-icon name="headphones"
-            /></a>
-          }
-          <button
-            class="icon-button"
-            [attr.aria-label]="'Remove bookmark: ' + bookmark.title"
-            (click)="remove(bookmark)"
-          >
-            <app-icon name="close" />
-          </button>
-        </div>
-      </article>
+      <div class="row">
+        @if (content.catalog()?.find(bookmark.sutraId); as sutra) {
+          <a class="main" [routerLink]="['/read', sutra.id]">
+            <b>Chapter {{ sutra.chapter }} · Uddeshaka {{ sutra.section }} · Sutra {{ sutra.reference }}</b>
+            <span lang="hi">{{ sutra.meaning }}</span>
+          </a>
+        } @else {
+          <div class="main"><b>{{ bookmark.title }}</b><span class="small">This saved reference is unavailable.</span></div>
+        }
+        <button
+          class="ibtn"
+          [attr.aria-label]="'Remove saved: ' + bookmark.title"
+          (click)="remove(bookmark)"
+        >
+          <app-icon name="close" />
+        </button>
+      </div>
     } @empty {
       <div class="empty">
         <app-icon name="bookmark" />
-        <h2>Nothing saved yet.</h2>
-        <p>Save a sutra while reading or listening, then return to either mode.</p>
-        <a class="button" routerLink="/study">Choose a sutra <app-icon name="arrow" /></a>
+        <h2>Nothing saved yet</h2>
+        <p>Tap the small bookmark beside a sutra number while reading.</p>
+        <a class="btn" routerLink="/study">Choose a chapter</a>
       </div>
-    }`,
+    }
+  `,
 })
 export class Bookmarks {
   readonly study = inject(StudyService);
   readonly content = inject(ContentService);
   private ui = inject(UiService);
 
-  hasAudio(id: string): boolean {
-    return (this.content.catalog()?.audioIndex(this.content.meanings(), id) ?? -1) >= 0;
-  }
   async remove(bookmark: Bookmark): Promise<void> {
     try {
       await this.study.toggleBookmark(bookmark.sutraId, bookmark.title, bookmark.revision);
-      this.ui.notify('Bookmark removed.');
+      this.ui.notify('Removed from Saved.');
     } catch (error) {
       this.ui.error(error);
     }

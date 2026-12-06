@@ -54,7 +54,7 @@ type Study = (typeof chapters)[number];
   `,
   template: `
     <div class="page-title">
-      <a class="text-button" routerLink="/library">← Library</a>
+      <a class="text-button" routerLink="/settings">← More</a>
       <h1><span lang="hi">आचारांग सूत्र</span></h1>
       <p class="gloss">Ācārāṅga Sūtra · two books · 24 studies</p>
       <p>
@@ -102,7 +102,7 @@ type Study = (typeof chapters)[number];
                 >
               </p>
               @if (chapter.id === 'shastraparijna') {
-                <a class="button" routerLink="/study">Open sutra meanings</a>
+                <a class="button" routerLink="/study">Read the sutras</a>
               } @else {
                 <button
                   class="button secondary"

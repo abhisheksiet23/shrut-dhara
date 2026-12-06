@@ -26,6 +26,7 @@ const paths: Record<string, string> = {
   saved: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM8 12.3l3 3 5-6',
   stream: 'M7 18a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 8.5 4.8 4.8 0 0 1 17 18Z',
   text: 'M5 6h14M5 11h14M5 16h9',
+  list: 'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
 };
 const filled = new Set(['play', 'pause']);
 const labelled = new Set(['back15', 'fwd15']);

@@ -2,6 +2,13 @@
 
 Self-assessments by the agent unless stated. Scores: 0 failed, 1 partial, 2 evidenced, unknown, N/A.
 
+## 2026-12-03 · office-work recovery · workstream: sutra-study
+
+- Candidate: `7c217c1`; clean local `main` matched remote `refs/heads/main` via `git ls-remote`. Recovered whole-book reading and swipe navigation from commits; corrected the checkpoint's obsolete uncommitted/owner-commit claims. No application changes or runtime checks.
+- Factors: continuity 2 (recovered candidate, constraints and pending browser-test migration); decision fidelity 2 (content/audio gates retained); evidence freshness 1 (Git identity verified, runtime proof remains historical); retrieval economy 1 (focused checkpoint/commit reads, verification report broader than needed); project/workstream separation 2 (local project records only); review independence N/A (no review).
+- Gap: no closeout assessment accompanies the two later 22 Nov implementation commits; no retrospective scores assigned. README and implementation report describe an older candidate. Savings unknown. Next: confirm this is the office work intended, then migrate and execute browser checks; no content generation or deployment.
+- Owner correction: intended work is from 2 Dec, so continuity for that handoff remains unknown; the recovery above covers only the older checkout. All remote heads checked: only `main` at `7c217c1`. Recent available chat listing has no matching office work. Next: identify the office tool/chat or transfer unpublished changes before implementation.
+
 ## 2026-11-22 · context adoption · workstream: sutra-study
 
 - Candidate: `f71ccb2` + uncommitted tree. Read-only review of docs and file tree, then added AGENTS.md, the workstream checkpoint and this file. No application source read or changed.
@@ -15,3 +22,10 @@ Self-assessments by the agent unless stated. Scores: 0 failed, 1 partial, 2 evid
 - Work: found a public-domain Devanagari Prakrit and commentary source (Agamodaya 1916), extracted the first lesson, found edition numbering mismatch and two draft errors (1.1.2 "कुछ", 1.1.4 potential mood), wrote revision 2 drafts and the source ledger.
 - Factors: continuity unknown (no later session yet). Decision fidelity 2 (owner source and no-contact decisions recorded). Evidence freshness 1 (extraction is OCR, not checked against scan images; rights unconfirmed). Retrieval economy 1 (long browser extraction, not measured). Project separation 2. Review independence 0 (self-compared only; no independent reviewer).
 - Savings unknown. Next: owner commits; proofread flagged OCR doubts against the scan; compare units 1.1.1 to 1.1.7 with Śīlāṅka; then decide on re-recording.
+
+## 2026-12-05 · use-case status + e2e update · workstream: sutra-study
+
+- Candidate: `7c217c1` plus an uncommitted rewrite of `web/e2e/sutra.e2e.mjs` and refreshed evidence screenshots. App source unchanged.
+- Work: reported use-case status from the spec, checkpoint and code. The spec's flow-tracking table still reflects the old chapter-narration plan and needs updating. Rewrote the sutra e2e for the whole-book reader and retired audio: `npm test` 21+5 pass, `npm run e2e` 13/13 pass ([checks](implementation-checks.md)).
+- Factors: continuity 2 (resumed from the checkpoint's stated next action). Decision fidelity 2 (retired audio kept retired; no content or audio touched). Evidence freshness 2 (tests rerun on this candidate; touch is synthetic). Retrieval economy 1 (not measured). Project separation 2. Review independence 0 (author-run tests only).
+- Savings unknown. Next: owner reviews and commits; update the spec's tracking table; explain the fresh-profile "update ready" notice.

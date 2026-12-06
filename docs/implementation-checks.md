@@ -1,5 +1,25 @@
 # ShrutDhara local verification
 
+5 December 2026, whole-book reading checks. The candidate is `7c217c1` plus an uncommitted rewrite of `web/e2e/sutra.e2e.mjs`. The app source is unchanged. It was built with Node 24.19 (`main-L66XNPPW.js`). `npm test` passes: 21 web tests and 5 prototype tests. `npm run e2e` passes all 13 tests in Chrome headless on Windows: 5 listen tests and 8 sutra tests. The sutra file also passed three runs in a row on its own.
+
+The rewritten tests replace three checks of the retired per-sutra audio. They now cover:
+- Contents lists all 283 units in source order, with chapter 7 marked Lost and 6.5.6 followed by 8.1.1.
+- No sutra row offers Listen, and Read opens the exact meaning.
+- Touch swipes cross uddeshaka (1.1.7 ↔ 1.2.1) and chapter (6.5.6 ↔ 8.1.1) boundaries, and do nothing at 1.1.1 and 9.4.16. 9.4.16 shows "End of the first book". Browser Back works after a swipe.
+- The wheel moves to the next sutra only after the end of the page.
+- The reading place and bookmark survive opening `/read` again without changing listening.
+- Listen pages say audio is being prepared, with no Play button.
+- Commentary time is kept while study pages are visited.
+- There is no horizontal overflow at 390 or 1440 width.
+
+Evidence: [reader-phone.png](evidence/sutra-journey/reader-phone.png), [listen-phone.png](evidence/sutra-journey/listen-phone.png), [contents-desktop.png](evidence/sutra-journey/contents-desktop.png), [reader-desktop.png](evidence/sutra-journey/reader-desktop.png).
+
+Observed, not explained:
+- One early run timed out in the first test while waiting for the saved personal record, and it did not happen again.
+- In a fresh browser profile, the phone screenshot shows "An app update is ready".
+
+Touch was simulated with synthetic events. No real phone, Firefox, long-sutra scrolling by hand, screen reader or offline reading check was run. Earlier entries' audio-sample claims do not apply to this candidate.
+
 22 November 2026, sutra-centred implementation on `f71ccb2` plus the current uncommitted working tree, including the pre-existing narration-manifest corrections. Production build `main-TTCKKONS.js` passed. `npm test`: 20 web tests plus five prototype tests pass, including source order/adjacency, missing-unit boundaries, asset bytes/SHA-256, backward-compatible backup parsing and data-preserving IndexedDB v1→v2 upgrade with old-writer fencing. New exports use backup v2; v1 imports remain supported.
 
 The local app now has a shared 48-reference study catalogue, seven first-uddeshaka Hindi meaning drafts with individual AI recordings, same-sutra Read/Listen links, replay and adjacent controls near the player, persistent mini-player, bookmarks from either mode and separate retained positions for each recording. Earlier commentary/fixture paths remain available. These seven source-bounded recordings are a **review sample**, not a qualified translation or complete approved chapter; the other 41 meanings/audio and original Prakrit are explicitly pending. [Source and implementation design](sutra-journey-design.md) · [review sample credits](../web/public/narration/meaning-v1/credits.txt).

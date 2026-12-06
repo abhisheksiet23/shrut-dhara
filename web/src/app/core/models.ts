@@ -26,7 +26,7 @@ export interface Bookmark {
 export interface Preferences {
   font: 'noto' | 'mukta' | 'hind';
   size: number;
-  theme: 'paper' | 'night';
+  theme: 'paper' | 'white' | 'night';
   meaning: boolean;
   explanation: boolean;
   speed: number;
@@ -110,7 +110,7 @@ export function initialPersonalState(): PersonalState {
     bookmarks: [],
     preferences: {
       font: 'noto',
-      size: 21,
+      size: 22,
       theme: 'paper',
       meaning: true,
       explanation: true,
@@ -197,8 +197,8 @@ export function validatePersonalState(value: unknown): PersonalState {
   }
   if (
     !['noto', 'mukta', 'hind'].includes(preferences['font'] as string) ||
-    ![19, 21, 24, 27].includes(preferences['size'] as number) ||
-    !['paper', 'night'].includes(preferences['theme'] as string) ||
+    ![19, 21, 22, 24, 25, 27, 28].includes(preferences['size'] as number) ||
+    !['paper', 'white', 'night'].includes(preferences['theme'] as string) ||
     typeof preferences['meaning'] !== 'boolean' ||
     typeof preferences['explanation'] !== 'boolean' ||
     ![0.75, 1, 1.25, 1.5].includes(preferences['speed'] as number)
