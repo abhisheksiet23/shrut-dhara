@@ -34,7 +34,7 @@ after(async () => {
 });
 
 describe('app update', () => {
-  it('applies a waiting update from the app itself, without closing every window', async () => {
+  it('updates itself when a new version is published, with no prompt', async () => {
     const context = await browser.newContext({ viewport: { width: 390, height: 800 } });
     const page = await context.newPage();
     const base = BASE;
@@ -45,16 +45,15 @@ describe('app update', () => {
     await page.waitForFunction(() => !!navigator.serviceWorker.controller);
     // A new release: the worker file changes.
     await writeFile(path.join(root, 'sw.js'), (await readFile(path.join(root, 'sw.js'), 'utf8')) + '\n// release 2\n');
-    await page.evaluate(() => navigator.serviceWorker.getRegistration().then((r) => r.update()));
-    await page.getByRole('button', { name: 'Get ready to update' }).waitFor();
     await page.evaluate(() => { window.__sameDocument = true; });
-    await page.getByRole('button', { name: 'Get ready to update' }).click();
-    await page.waitForFunction(() => window.__sameDocument === undefined, null, { timeout: 10000 });
+    await page.evaluate(() => navigator.serviceWorker.getRegistration().then((r) => r.update()));
+    // No banner and no button: the page reloads itself onto the new version.
+    await page.waitForFunction(() => window.__sameDocument === undefined, null, { timeout: 15000 });
     await page.waitForFunction(async () => {
       const registration = await navigator.serviceWorker.getRegistration();
       return !registration.waiting && !!navigator.serviceWorker.controller;
     });
-    assert.equal(await page.getByRole('button', { name: 'Get ready to update' }).count(), 0);
+    assert.equal(await page.getByText(/update/i).filter({ hasText: /available|ready/i }).count(), 0);
     await context.close();
   });
 });

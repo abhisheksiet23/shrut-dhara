@@ -1,12 +1,6 @@
 <a class="skip" href="#main" (click)="skip($event)">Skip to content</a>
 @if (!session.owned()) {
   <section class="sd-banner" aria-label="Active window">
-    @if (app.updatePrepared()) {
-      <p>
-        <strong>Ready to update.</strong> Close every ShrutDhara tab and window, then open the app
-        again.
-      </p>
-    } @else {
       <p>
         <strong>{{
           session.supported() ? 'ShrutDhara is open in another window.' : 'This browser isn’t supported.'
@@ -14,7 +8,6 @@
         To keep your place safe, it works in one window at a time. Your progress stays in this
         browser.
       </p>
-    }
     <button
       class="btn quiet"
       (click)="takeControl()"
@@ -32,12 +25,6 @@
     <p>Couldn’t open storage on this device. Your data hasn’t been changed.</p>
     <button class="btn quiet" (click)="retryStorage()">Try again</button>
   </div>
-}
-@if (app.offline.updateWaiting() && !app.updatePrepared()) {
-  <section class="sd-banner" aria-label="App update available">
-    <p><strong>An app update is ready.</strong> Open More to save your place and prepare it.</p>
-    <a class="btn quiet" routerLink="/settings">Update options</a>
-  </section>
 }
 <main id="main" tabindex="-1" class="sd-main" [class.reading]="reading()">
   <router-outlet />

@@ -8,7 +8,6 @@ import { StudyService } from './study.service';
 
 @Injectable({ providedIn: 'root' })
 export class ApplicationService {
-  readonly updatePrepared = signal(false);
   readonly content = inject(ContentService);
   readonly offline = inject(OfflineService);
   readonly playback = inject(PlaybackService);
@@ -23,6 +22,15 @@ export class ApplicationService {
     await this.content.load();
     this.playback.restorePosition();
     await this.offline.reconcile().catch(() => {});
+    // A new version took over: save the place, then reload onto it. The reader restores the same sutra.
+    this.offline.onTakeover = async () => {
+      try {
+        if (this.session.owned()) await this.session.release();
+      } catch {
+        // Reload anyway: the reading place is saved as you scroll.
+      }
+      location.reload();
+    };
     void this.offline.registerWorker();
   }
 
@@ -30,7 +38,6 @@ export class ApplicationService {
     if (!(await this.session.requestControl())) return false;
     await this.study.load();
     this.playback.restorePosition();
-    this.updatePrepared.set(false);
     return this.study.ready();
   }
 
@@ -58,13 +65,6 @@ export class ApplicationService {
     } finally {
       this.session.maintenance.set(false);
     }
-  }
-
-  async prepareUpdate(): Promise<void> {
-    await this.session.release();
-    this.updatePrepared.set(true);
-    // Normally the page reloads here on the new version; if it does not, the banner tells the learner to close every window.
-    await this.offline.activateUpdate();
   }
 
   async removeAudio(): Promise<void> {

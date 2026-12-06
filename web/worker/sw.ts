@@ -39,10 +39,6 @@ registerRoute(
   },
 );
 
-// A new worker waits until the learner asks for it. Never skipWaiting on install: study is not
-// interrupted (R-10). When the learner chooses "Get ready to update", the page has saved its place and
-// sends this message, so the update no longer depends on every browser window being closed (Firefox
-// kept a window or the old worker alive and the update never applied).
-self.addEventListener('message', (event) => {
-  if ((event.data as { type?: string } | undefined)?.type === 'SKIP_WAITING') void self.skipWaiting();
-});
+// A new version takes over as soon as it is installed; the open page saves the reading place and
+// reloads onto it (see OfflineService.onTakeover). Nobody has to ask for, or wait for, an update.
+self.addEventListener('install', () => void self.skipWaiting());

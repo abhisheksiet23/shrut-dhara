@@ -44,16 +44,6 @@ import { Icon } from '../shared/icon';
         <p class="field-error" role="alert">{{ importError() }}</p>
       }
     </section>
-    @if (offline.updateWaiting()) {
-      <section class="group" aria-labelledby="g-update">
-        <h2 id="g-update">App update</h2>
-        <p>A new version is ready. Your current reading can continue until you update.</p>
-        <button class="btn quiet" (click)="prepareUpdate()" [disabled]="!session.owned() || busy()">
-          Get ready to update
-        </button>
-        <p class="small">Once it’s ready, close every ShrutDhara tab and window and open the app again.</p>
-      </section>
-    }
     <section class="group" aria-labelledby="g-about">
       <h2 id="g-about">About this content</h2>
       <p>
@@ -193,18 +183,6 @@ export class Settings {
       this.pending.set(null);
       this.preview?.nativeElement.close();
       this.ui.notify('Backup restored.');
-    } catch (error) {
-      this.ui.error(error);
-    } finally {
-      this.busy.set(false);
-    }
-  }
-
-  async prepareUpdate(): Promise<void> {
-    if (this.busy()) return;
-    this.busy.set(true);
-    try {
-      await this.app.prepareUpdate();
     } catch (error) {
       this.ui.error(error);
     } finally {
