@@ -2,6 +2,12 @@
 
 Self-assessments by the agent unless stated. Scores: 0 failed, 1 partial, 2 evidenced, unknown, N/A.
 
+## 2026-12-06 · new reading UI build, release and cleanup · workstream: sutra-study
+
+- Candidates: `2874e23` (UI), merge `387a9c3`, docs `8d829d1`, cleanup `aafcb0b`. Built, tested (unit 21/21; e2e 9/9 after one first-run timeout in the resume-after-reload test that did not recur in four reruns, cause not found), merged remote `75980f8`/`79cd518` (docs conflicts resolved by keeping both records), deployed with `vercel --prod` from the repo root (Git auto-deploy did not trigger), and checked live: bundle hash matched, `check-deployment.mjs` passed, Continue/resume, 9 chapters, lost chapter 7 and draft lines (chapter 1 only) observed in a browser.
+- Factors: continuity unknown (did not read the workstream checkpoint at start; the task brief carried the context). Decision fidelity 2 (deploy and deletions were owner-requested; no new meanings or audio; Listen stays paused). Evidence freshness 1 (live checks are bound to `2874e23`; the `aafcb0b` deletion was rebuilt and tested locally but not redeployed, and the bundle hash was unchanged). Retrieval economy unknown. Project/workstream separation 2. Review independence 0 (self-checked, no no-history reviewer).
+- Gaps: `docs/workstreams/sutra-study.md` checkpoint was not refreshed this session beyond the merged text; no real phone, Firefox or screen-reader check. Savings unknown.
+
 ## 2026-12-03 · office-work recovery · workstream: sutra-study
 
 - Candidate: `7c217c1`; clean local `main` matched remote `refs/heads/main` via `git ls-remote`. Recovered whole-book reading and swipe navigation from commits; corrected the checkpoint's obsolete uncommitted/owner-commit claims. No application changes or runtime checks.
